@@ -3120,6 +3120,20 @@ function consolidateCommTopics(){ let n=0; cards.forEach(c=>{ if(COMM_LEGACY_TOP
 // いつも/ときどき trong khi よく/たいてい lại nằm ở đấy. Đổi theo char, idempotent.
 const ADV_MOVE={'いつも':'Trạng từ','ときどき':'Trạng từ','まっすぐ':'Trạng từ'};
 function moveAdverbTopics(){ let n=0; cards.forEach(c=>{ const t=ADV_MOVE[c.char]; if(t&&c.topic!==t){ c.topic=t; n++; } }); return n; }
+// Động từ danh từ + する tách khỏi 'Động từ (thể ます)' sang topic riêng; たべる/のむ/たべます/のみます
+// trước nằm ở 'Đồ ăn' thì về topic động từ. Lấy danh sách từ deck mặc định. CHỈ đổi thẻ còn
+// nằm ở topic cũ — thẻ người học đã tự xếp sang topic khác thì để yên. Idempotent.
+const VERB_TOPIC='Động từ (thể ます)', SURU_TOPIC='Động từ する';
+const VERB_FROM_FOOD=new Set(['たべる','のむ','たべます','のみます']);
+function moveVerbTopics(){
+  const suru=new Set((window.NIHONGO_DEFAULT_DECK||[]).filter(d=>d.topic===SURU_TOPIC).map(d=>d.char));
+  let n=0;
+  cards.forEach(c=>{
+    if(c.topic===VERB_TOPIC && suru.has(c.char)){ c.topic=SURU_TOPIC; n++; }
+    else if(c.topic==='Đồ ăn' && VERB_FROM_FOOD.has(c.char)){ c.topic=VERB_TOPIC; n++; }
+  });
+  return n;
+}
 async function reconcile(){
   const vals=await gReadAll();
   const remoteTs=Number((vals[0]&&vals[0][9])||0);
@@ -3130,7 +3144,7 @@ async function reconcile(){
     applyingRemote=true; cards=matrixToCards(vals); save(); applyingRemote=false;
     prefs.syncModified=remoteTs; savePrefs(); localTs=remoteTs; pulled=true;
   }
-  const renamed=consolidateCommTopics()+moveAdverbTopics();   // sửa topic cũ (nếu bản kéo về còn dùng tên cũ)
+  const renamed=consolidateCommTopics()+moveAdverbTopics()+moveVerbTopics();   // sửa topic cũ (nếu bản kéo về còn dùng tên cũ)
   const added=mergeNewDefaults();               // gộp thẻ mặc định mới vào bản hiện tại
   if(added||renamed){                            // có thay đổi cục bộ -> lưu local + đẩy lên Sheet
     applyingRemote=true; save(); applyingRemote=false;
@@ -3282,6 +3296,12 @@ if(!prefs.commTopicMerged){
 if(!prefs.advTopicMoved){
   const moved=moveAdverbTopics();
   prefs.advTopicMoved=true; savePrefs();
+  if(moved) save();
+}
+// Migration 1 lần: tách động từ する ra topic riêng, gom động từ ở 'Đồ ăn' về topic động từ
+if(!prefs.verbTopicMoved){
+  const moved=moveVerbTopics();
+  prefs.verbTopicMoved=true; savePrefs();
   if(moved) save();
 }
 // Tự động gộp thẻ mặc định mới. Nếu bật sync thì reconcile lo (gộp sau khi kéo bản mới nhất, tránh ghi đè máy khác).

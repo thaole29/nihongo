@@ -200,7 +200,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Đồ ăn",
+"topic": "Động từ (thể ます)",
 "char": "たべる",
 "reading": "taberu",
 "meaning": "To eat / Ăn",
@@ -209,7 +209,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Đồ ăn",
+"topic": "Động từ (thể ます)",
 "char": "のむ",
 "reading": "nomu",
 "meaning": "To drink / Uống",
@@ -956,7 +956,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Đồ ăn",
+"topic": "Động từ (thể ます)",
 "char": "たべます",
 "reading": "tabemasu",
 "meaning": "Ăn (lịch sự) / (I) eat",
@@ -965,7 +965,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Đồ ăn",
+"topic": "Động từ (thể ます)",
 "char": "のみます",
 "reading": "nomimasu",
 "meaning": "Uống (lịch sự) / (I) drink",
@@ -1172,7 +1172,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "します",
 "reading": "shimasu",
 "meaning": "Làm / Do",
@@ -1181,7 +1181,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "べんきょうします",
 "reading": "benkyou shimasu",
 "meaning": "Học / Study",
@@ -3224,7 +3224,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "りょうりします",
 "reading": "ryouri shimasu",
 "meaning": "Nấu ăn / Cook",
@@ -3233,7 +3233,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "れんしゅうします",
 "reading": "renshuu shimasu",
 "meaning": "Luyện tập / Practice",
@@ -3287,7 +3287,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "でんわします",
 "reading": "denwa shimasu",
 "meaning": "Gọi điện / Call",
@@ -3359,7 +3359,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "せつめいします",
 "reading": "setsumei shimasu",
 "meaning": "Giải thích / Explain",
@@ -3431,7 +3431,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "よやくします",
 "reading": "yoyaku shimasu",
 "meaning": "Đặt chỗ / đặt trước / Reserve",
@@ -5078,7 +5078,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "そうじします",
 "reading": "souji shimasu",
 "meaning": "Dọn dẹp / Clean",
@@ -5087,7 +5087,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "せんたくします",
 "reading": "sentaku shimasu",
 "meaning": "Giặt đồ / Do the laundry",
@@ -5195,7 +5195,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "じゅんびします",
 "reading": "junbi shimasu",
 "meaning": "Chuẩn bị / Prepare",
@@ -5285,7 +5285,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "しょうかいします",
 "reading": "shoukai shimasu",
 "meaning": "Giới thiệu / Introduce",
@@ -5294,7 +5294,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "あんないします",
 "reading": "annai shimasu",
 "meaning": "Dẫn đường · hướng dẫn / Guide",
@@ -5312,7 +5312,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "うんてんします",
 "reading": "unten shimasu",
 "meaning": "Lái xe / Drive",
@@ -5321,7 +5321,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "さんぽします",
 "reading": "sanpo shimasu",
 "meaning": "Đi dạo / Take a walk",
@@ -5420,7 +5420,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "びっくりします",
 "reading": "bikkuri shimasu",
 "meaning": "Giật mình · ngạc nhiên / Be surprised",
@@ -5429,7 +5429,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "しんぱいします",
 "reading": "shinpai shimasu",
 "meaning": "Lo lắng / Worry",
@@ -5465,7 +5465,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "けっこんします",
 "reading": "kekkon shimasu",
 "meaning": "Kết hôn / Get married",
@@ -5483,7 +5483,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "りょこうします",
 "reading": "ryokou shimasu",
 "meaning": "Đi du lịch / Travel",
@@ -5816,7 +5816,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "けいけんします",
 "reading": "keiken shimasu",
 "meaning": "Trải nghiệm · từng trải / Experience",
@@ -5825,7 +5825,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "たいけんします",
 "reading": "taiken shimasu",
 "meaning": "Trải nghiệm tận tay · thử / Try (hands-on)",
@@ -5834,7 +5834,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "かんこうします",
 "reading": "kankou shimasu",
 "meaning": "Tham quan · du lịch ngắm cảnh / Sightsee",
@@ -5852,7 +5852,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "かんどうします",
 "reading": "kandou shimasu",
 "meaning": "Xúc động · cảm động / Be moved",
@@ -6185,7 +6185,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "へんじします",
 "reading": "henji shimasu",
 "meaning": "Trả lời · hồi âm / Reply",
@@ -6194,7 +6194,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "さんかします",
 "reading": "sanka shimasu",
 "meaning": "Tham gia / Take part",
@@ -6203,7 +6203,7 @@ window.NIHONGO_DEFAULT_DECK = [
 },
 {
 "type": "hiragana",
-"topic": "Động từ (thể ます)",
+"topic": "Động từ する",
 "char": "けっせきします",
 "reading": "kesseki shimasu",
 "meaning": "Vắng mặt / Be absent",
@@ -6569,6 +6569,132 @@ window.NIHONGO_DEFAULT_DECK = [
 "meaning": "Trông có vẻ ~ / Looks ~",
 "example": "たのしそうですね。(Tanoshisou desu ne.) — Trông vui nhỉ.",
 "note": "Tính từ -i bỏ い + そう: たのしそう (trông vui), いそがしそう (trông bận). Tính từ -na thêm そう: ひまそう. Riêng いい → よさそう."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "しごとします",
+"reading": "shigoto shimasu",
+"meaning": "Làm việc / Work",
+"example": "まいにち 9じから しごとします。(Mainichi ku-ji kara shigoto shimasu.) — Ngày nào tôi cũng làm việc từ 9 giờ.",
+"note": "Danh từ しごと + します. Hay nói はたらきます hơn."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "ざんぎょうします",
+"reading": "zangyou shimasu",
+"meaning": "Làm thêm giờ / Work overtime",
+"example": "きょうは 8じまで ざんぎょうします。(Kyou wa hachi-ji made zangyou shimasu.) — Hôm nay tôi làm thêm đến 8 giờ.",
+"note": "Kanji 残業. Danh từ ざんぎょう + します."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "かいぎします",
+"reading": "kaigi shimasu",
+"meaning": "Họp / Have a meeting",
+"example": "2じから かいぎします。(Ni-ji kara kaigi shimasu.) — Từ 2 giờ sẽ họp.",
+"note": "Kanji 会議. Phòng họp = かいぎしつ. Cũng nói かいぎが あります."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "しつもんします",
+"reading": "shitsumon shimasu",
+"meaning": "Đặt câu hỏi / Ask a question",
+"example": "せんせいに しつもんします。(Sensei ni shitsumon shimasu.) — Tôi hỏi thầy giáo.",
+"note": "Kanji 質問. Người được hỏi + に. Câu hỏi = しつもん."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "れんらくします",
+"reading": "renraku shimasu",
+"meaning": "Liên lạc / Contact",
+"example": "あとで メールで れんらくします。(Ato de meeru de renraku shimasu.) — Lát nữa tôi sẽ liên lạc qua mail.",
+"note": "Kanji 連絡. Người được liên lạc + に. Số liên lạc = れんらくさき."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "かいものします",
+"reading": "kaimono shimasu",
+"meaning": "Mua sắm / Go shopping",
+"example": "デパートで かいものします。(Depaato de kaimono shimasu.) — Tôi mua sắm ở trung tâm thương mại.",
+"note": "Danh từ かいもの (かい + もの). Đi mua sắm: かいものに いきます."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "やくそくします",
+"reading": "yakusoku shimasu",
+"meaning": "Hẹn · hứa / Promise",
+"example": "あした あう ことを やくそくしました。(Ashita au koto o yakusoku shimashita.) — Tôi đã hẹn sẽ gặp vào ngày mai.",
+"note": "Danh từ やくそく + します. Hứa với ai + と."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "よていします",
+"reading": "yotei shimasu",
+"meaning": "Lên lịch · dự định / Plan",
+"example": "らいしゅう りょこうを よていして います。(Raishuu ryokou o yotei shite imasu.) — Tôi đang dự định đi du lịch tuần sau.",
+"note": "Danh từ よてい + します. Hay dùng dạng よていです: 3じに つく よていです."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "きんちょうします",
+"reading": "kinchou shimasu",
+"meaning": "Hồi hộp · căng thẳng / Get nervous",
+"example": "しけんの まえは きんちょうします。(Shiken no mae wa kinchou shimasu.) — Trước kỳ thi tôi hồi hộp.",
+"note": "Kanji 緊張. Đang hồi hộp: きんちょうして います."
+},
+{
+"type": "hiragana",
+"topic": "Động từ する",
+"char": "あんしんします",
+"reading": "anshin shimasu",
+"meaning": "Yên tâm / Feel relieved",
+"example": "それを きいて あんしんしました。(Sore o kiite anshin shimashita.) — Nghe vậy tôi yên tâm rồi.",
+"note": "Kanji 安心. Trái nghĩa しんぱいします (lo lắng)."
+},
+{
+"type": "katakana",
+"topic": "Động từ する",
+"char": "メールします",
+"reading": "meeru shimasu",
+"meaning": "Gửi mail / Email (someone)",
+"example": "あとで メールします。(Ato de meeru shimasu.) — Lát nữa tôi gửi mail.",
+"note": "メール + します. Người nhận + に: せんせいに メールします."
+},
+{
+"type": "katakana",
+"topic": "Động từ する",
+"char": "チェックします",
+"reading": "chekku shimasu",
+"meaning": "Kiểm tra / Check",
+"example": "しゅっぱつ まえに にもつを チェックします。(Shuppatsu mae ni nimotsu o chekku shimasu.) — Trước khi đi tôi kiểm tra hành lý.",
+"note": "Từ mượn \"check\" + します. Đừng nhầm với チェックイン (nhận phòng)."
+},
+{
+"type": "katakana",
+"topic": "Động từ する",
+"char": "コピーします",
+"reading": "kopii shimasu",
+"meaning": "Sao chép · photo / Copy",
+"example": "この しりょうを コピーして ください。(Kono shiryou o kopii shite kudasai.) — Hãy photo tài liệu này giúp tôi.",
+"note": "Từ mượn \"copy\" + します. Máy photo = コピーき."
+},
+{
+"type": "katakana",
+"topic": "Động từ する",
+"char": "ダウンロードします",
+"reading": "daunroodo shimasu",
+"meaning": "Tải xuống / Download",
+"example": "アプリを ダウンロードしました。(Apuri o daunroodo shimashita.) — Tôi đã tải ứng dụng xuống.",
+"note": "ダウンロード + します. Tải lên = アップロードします."
 }
 ];
 window.NIHONGO_KANA_INFO = {
