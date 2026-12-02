@@ -301,6 +301,15 @@
   .ask-a .ex .jp{font-size:17px}
   .ask-a .cav{margin-top:9px;font-size:13px;color:#c9820a}
   .ask-a .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .ask-words{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+  .ask-words-h{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;padding-top:6px}
+  .ask-word{display:flex;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .ask-word:last-child{border-bottom:0}
+  .ask-word-main{flex:1;min-width:0}
+  .ask-word .jpw{font-size:19px;font-weight:600}
+  .ask-word .kj{font-size:14px;color:var(--muted);margin-left:8px}
+  .ask-word .mean{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .ask-word .btn[disabled]{opacity:.65;cursor:default}
   .ask-err{color:var(--bad);font-size:13.5px;font-weight:600}
   .ask-v{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:7px}
   .ask-v.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
@@ -943,6 +952,7 @@ vi:{
   'ask.searching':'Đang tra…','ask.clear.confirm':'Xoá toàn bộ lịch sử hỏi đáp?',
   'ask.verdict.ok':'✓ Viết đúng','ask.verdict.bad':'✗ Có lỗi',
   'ask.verdict.awkward':'△ Không sai nhưng người Nhật ít nói vậy',
+  'ask.words':'📇 Từ vựng','ask.word.add':'+ Thêm thẻ','ask.word.have':'✓ Đã có thẻ','ask.word.added':'Đã thêm thẻ {w} (topic Hỏi nhanh)','ask.word.edit':'Sửa rồi mới lưu',
   'ask.savecard':'💾 Lưu thành thẻ','ask.nokey':'Chưa cấu hình nguồn AI',
   'ask.nokey.sub':'Hỏi nhanh ưu tiên Gemini (dán key trong Cài đặt AI); chưa có key thì dùng NVIDIA.','ask.opencfg':'⚙️ Mở Cài đặt AI',
   'ask.empty':'Hỏi bất cứ điều gì về tiếng Nhật',
@@ -1120,6 +1130,7 @@ en:{
   'ask.searching':'Looking it up…','ask.clear.confirm':'Clear the whole Q&A history?',
   'ask.verdict.ok':'✓ Correct','ask.verdict.bad':'✗ Has a mistake',
   'ask.verdict.awkward':'△ Not wrong, but Japanese people rarely say it this way',
+  'ask.words':'📇 Vocabulary','ask.word.add':'+ Add card','ask.word.have':'✓ Already a card','ask.word.added':'Added card {w} (topic Quick ask)','ask.word.edit':'Edit before saving',
   'ask.savecard':'💾 Save as a card','ask.nokey':'No AI source configured',
   'ask.nokey.sub':'Quick ask prefers Gemini (paste a key in AI settings); without a key it uses NVIDIA.','ask.opencfg':'⚙️ Open AI settings',
   'ask.empty':'Ask anything about Japanese',
@@ -2787,6 +2798,19 @@ function askOffTopic(q){
   return s.length>ASK_LONG && !ASK_TOPIC_RE.test(n);
 }
 
+/* "words" = từ vựng để lưu thành thẻ chỉ bằng một nút. Trường này giữ nguyên câu chữ
+   ở worker/nihongo-worker.js (cùng tên ASK_WORDS_RULE) — sửa một bên thì sửa cả bên kia. */
+const ASK_WORDS_RULE = `- "words": TỪ VỰNG đáng lưu thành flashcard, tối đa 3.
+  ĐIỀN khi người học hỏi một từ / cụm nói bằng tiếng Nhật là gì, hỏi nghĩa một từ,
+  hoặc khi câu trả lời xoay quanh vài từ then chốt. Câu hỏi thuần ngữ pháp hoặc
+  bắt lỗi cả câu thì để mảng RỖNG. Mỗi mục là MỘT từ hoặc cụm cố định ngắn, KHÔNG
+  phải cả câu; động từ / tính từ ở dạng từ điển. Mục đầu tiên là từ trả lời trực
+  tiếp câu hỏi; có cách nói khác phổ biến thì thêm, không chắc thì đừng thêm.
+  · "kana": viết bằng kana (hiragana; từ mượn thì katakana). KHÔNG có kanji.
+  · "kanji": cách viết kanji thông dụng; từ không viết kanji thì CHUỖI RỖNG.
+  · "romaji": phiên âm Hepburn.
+  · "meaning_vi": nghĩa ngắn LUÔN bằng tiếng Việt; "meaning_en": nghĩa ngắn LUÔN
+    bằng tiếng Anh. Hai trường này là NGOẠI LỆ của quy tắc ngôn ngữ ở trên.`;
 function askSystemPrompt(deck){
   const n4 = prefs.chatLevel==='n4';
   const lv = n4
@@ -2853,6 +2877,7 @@ ${deckBlock}
   (trường "vi" của ví dụ cũng viết bằng ${OUT}).
   ${kana}
   Câu hỏi không cần ví dụ thì để mảng RỖNG.
+${ASK_WORDS_RULE}
 - "caveat": chỉ điền khi thật sự cần cảnh báo (mình không chắc, câu hỏi mơ hồ,
   còn cách nói khác). Bình thường để CHUỖI RỖNG.
 
@@ -2883,11 +2908,32 @@ const ASK_SCHEMA={
     examples:{type:'ARRAY',items:{type:'OBJECT',
       properties:{jp:{type:'STRING'},romaji:{type:'STRING'},vi:{type:'STRING'}},
       required:['jp','romaji','vi'],propertyOrdering:['jp','romaji','vi']}},
+    words:{type:'ARRAY',items:{type:'OBJECT',
+      properties:{kana:{type:'STRING'},kanji:{type:'STRING'},romaji:{type:'STRING'},meaning_vi:{type:'STRING'},meaning_en:{type:'STRING'}},
+      required:['kana','kanji','romaji','meaning_vi','meaning_en'],propertyOrdering:['kana','kanji','romaji','meaning_vi','meaning_en']}},
     caveat:{type:'STRING'}
   },
-  required:['subject','verdict','corrected','corrected_romaji','corrected_vi','answer_vi','points','examples','caveat'],
-  propertyOrdering:['subject','verdict','corrected','corrected_romaji','corrected_vi','answer_vi','points','examples','caveat']
+  required:['subject','verdict','corrected','corrected_romaji','corrected_vi','answer_vi','points','examples','words','caveat'],
+  propertyOrdering:['subject','verdict','corrected','corrected_romaji','corrected_vi','answer_vi','points','examples','words','caveat']
 };
+
+/* Lọc "words": bỏ mục kana lẫn kanji (sẽ thành mặt thẻ sai), thiếu nghĩa, hoặc trùng.
+   Worker cũ chưa có trường này → trả [] và giao diện chỉ không hiện khối Từ vựng. */
+const ASK_KANA_RE=/^[ぁ-ゖァ-ヺー・〜～ 　]+$/;
+function cleanAskWords(v){
+  const seen=new Set();
+  return (Array.isArray(v)?v:[]).map(w=>({
+    kana:String((w&&w.kana)||'').trim(), kanji:String((w&&w.kanji)||'').trim(),
+    romaji:String((w&&w.romaji)||'').trim(),
+    meaning_vi:viOnly(w&&w.meaning_vi), meaning_en:String((w&&w.meaning_en)||'').trim()
+  })).filter(w=>{
+    if(!ASK_KANA_RE.test(w.kana) || !w.meaning_vi || seen.has(w.kana)) return false;
+    if(!/[a-z]/i.test(w.romaji)) w.romaji='';
+    if(!/[一-龯々]/.test(w.kanji)) w.kanji='';
+    if(!/^[\x20-\x7E]+$/.test(w.meaning_en)) w.meaning_en='';   // tiếng Anh thì phải ASCII
+    seen.add(w.kana); return true;
+  }).slice(0,3);
+}
 
 /* Lưới an toàn — cùng lý do với verifyCheck() ở tab Trò chuyện: model có lúc
    lặng lẽ sửa câu nhưng vẫn phán "đúng". Ở đây tự đối chiếu subject với
@@ -2902,6 +2948,7 @@ function verifyAsk(a, qText){
   a.answer_vi=viOnly(a.answer_vi); a.corrected_vi=viOnly(a.corrected_vi); a.caveat=viOnly(a.caveat);
   a.points=(Array.isArray(a.points)?a.points:[]).map(p=>({point:(p&&p.point)||'',detail:viOnly(p&&p.detail)})).filter(p=>p.detail);
   a.examples=(Array.isArray(a.examples)?a.examples:[]).map(x=>({jp:(x&&x.jp)||'',romaji:(x&&x.romaji)||'',vi:viOnly(x&&x.vi)})).filter(x=>x.jp);
+  a.words=cleanAskWords(a.words);
   const subj=String(a.subject||''), cor=String(a.corrected||'');
   const trusted = subj && norm(qText).includes(norm(subj));
   if(trusted && cor && a.verdict==='đúng' && norm(cor)!==norm(subj)){
@@ -2988,6 +3035,18 @@ function askItemHtml(it,i){
     if(a.corrected_vi)     h+=`<div class="rom" style="font-style:normal">${lang==='en'?'🇬🇧':'🇻🇳'} ${esc(a.corrected_vi)}</div>`;
   }
   if(a.answer_vi) h+=`<div class="ans">${esc(a.answer_vi)}</div>`;
+  if((a.words||[]).length){
+    h+=`<div class="ask-words"><div class="ask-words-h">${esc(t('ask.words'))}</div>`+
+      a.words.map((w,j)=>`<div class="ask-word">
+        <div class="ask-word-main">
+          <span class="jpw" lang="ja">${esc(w.kana)}</span>${w.kanji?`<span class="kj" lang="ja">${esc(w.kanji)}</span>`:''}
+          <div class="mean">${w.romaji?`<i>${esc(w.romaji)}</i> · `:''}${esc(lang==='en'&&w.meaning_en?w.meaning_en:w.meaning_vi)}</div>
+        </div>
+        <button class="kj-say" data-speak="${esc(w.kana)}" aria-label="🔊 ${esc(w.kana)}">🔊</button>
+        ${askWordBtn(i,j,w)}
+        <button class="btn ghost sm" data-askword-edit="${i}:${j}" title="${esc(t('ask.word.edit'))}" aria-label="${esc(t('ask.word.edit'))}">✎</button>
+      </div>`).join('')+'</div>';
+  }
   (a.points||[]).slice(0,3).forEach(p=>{
     if(!p||!p.detail) return;
     h+=`<div class="pt">• <b>${esc(p.point||'')}</b> — ${esc(p.detail)}</div>`;
@@ -3038,6 +3097,8 @@ function renderAsk(){
   }
   box.innerHTML=askLog.map(askItemHtml).join('');
   box.querySelectorAll('[data-askcard]').forEach(b=>b.onclick=()=>askSaveCard(+b.dataset.askcard));
+  box.querySelectorAll('[data-askword]').forEach(b=>b.onclick=()=>{ const [i,j]=b.dataset.askword.split(':').map(Number); askAddWord(i,j,b); });
+  box.querySelectorAll('[data-askword-edit]').forEach(b=>b.onclick=()=>{ const [i,j]=b.dataset.askwordEdit.split(':').map(Number); askEditWord(i,j); });
   box.scrollTop=box.scrollHeight;
 }
 
@@ -3057,6 +3118,46 @@ function askSaveCard(i){
   exitEdit();                       // đảm bảo là THÊM mới, không đè lên thẻ đang sửa dở
   askClose(); switchView('add');
   checkDupChar();                   // thẻ điền sẵn cũng có thể trùng — báo ngay
+  toast(t('t.askprefilled'));
+}
+
+/* ---- Từ vựng trong câu trả lời → thẻ ----
+   Khác askSaveCard (cả câu → điền form để xem lại): một từ đơn có đủ kana / romaji /
+   nghĩa Việt-Anh nên lưu thẳng bằng một nút; muốn sửa trước thì bấm ✎.
+   Thẻ theo đúng kiểu bộ thẻ mặc định: mặt trước là kana, kanji ghi vào note. */
+function askWordCard(a, w){
+  const cap=s=>s ? s[0].toUpperCase()+s.slice(1) : s;
+  const ex=(a.examples||[]).find(x=>x.jp && (x.jp.includes(w.kana) || (w.kanji && x.jp.includes(w.kanji))));
+  return {
+    type: /^[ァ-ヺー・]+$/.test(w.kana) ? 'katakana' : 'hiragana',
+    topic: t('ask.topic'), char: w.kana, reading: w.romaji,
+    meaning: [cap(w.meaning_vi), cap(w.meaning_en)].filter(Boolean).join(' / '),
+    example: ex ? `${ex.jp}${ex.romaji?` (${ex.romaji})`:''}${ex.vi?` — ${ex.vi}`:''}` : '',
+    note: w.kanji ? `Kanji: ${w.kanji}` : ''
+  };
+}
+function askWordExists(w){ return dupCards(w.kana).length>0 || (w.kanji && dupCards(w.kanji).length>0); }
+function askWordBtn(i,j,w){
+  return askWordExists(w)
+    ? `<button class="btn ghost sm" disabled>${esc(t('ask.word.have'))}</button>`
+    : `<button class="btn sm" data-askword="${i}:${j}">${esc(t('ask.word.add'))}</button>`;
+}
+function askAddWord(i,j,btn){
+  const a=(askLog[i]||{}).a, w=a&&(a.words||[])[j]; if(!w) return;
+  if(askWordExists(w)){ toast(t('ask.word.have')); return; }
+  cards.push({id:id(), ...askWordCard(a,w)});
+  save(); refreshTopicList(); updateDueBadge();
+  // Đổi đúng nút này thay vì vẽ lại cả khung — vẽ lại sẽ kéo cuộn xuống đáy, mất chỗ đang đọc.
+  if(btn){ btn.outerHTML=`<button class="btn ghost sm" disabled>${esc(t('ask.word.have'))}</button>`; }
+  toast(t('ask.word.added',{w:w.kana}));
+}
+function askEditWord(i,j){
+  const a=(askLog[i]||{}).a, w=a&&(a.words||[])[j]; if(!w) return;
+  const c=askWordCard(a,w);
+  exitEdit();
+  $('in-type').value=c.type; $('in-char').value=c.char; $('in-reading').value=c.reading;
+  $('in-meaning').value=c.meaning; $('in-example').value=c.example; $('in-note').value=c.note; $('in-topic').value=c.topic;
+  askClose(); switchView('add'); checkDupChar();
   toast(t('t.askprefilled'));
 }
 

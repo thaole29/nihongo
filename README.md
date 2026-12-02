@@ -23,6 +23,7 @@ Web app flashcard học tiếng Nhật — chạy hoàn toàn trong trình duy�
   - Hỏi bằng tiếng Việt: *"「わたしがくせいです」 viết vậy đúng không?"*, *"は và が khác nhau thế nào?"*, *"tại sao lại viết như thế?"*. Trả lời gồm **phán quyết** (✓ đúng · ✗ có lỗi · △ không sai nhưng người Nhật ít nói vậy), **câu đúng** kèm romaji + nghĩa, tối đa 3 điểm ngữ pháp và 2 câu ví dụ có nút 🔊.
   - **Bôi đen** bất kỳ chữ Nhật nào trong app (mặt thẻ, câu ví dụ, tin nhắn chat…) → hiện nút *❓ Hỏi về chỗ này*, khỏi gõ lại.
   - Thẻ sửa lỗi ở tab Trò chuyện có thêm nút **❓ Tại sao?** — hỏi thẳng về đúng câu vừa bị sửa.
+  - **📇 Từ vựng → thẻ** — hỏi kiểu *"con mèo tiếng Nhật là gì"* thì câu trả lời có khối *Từ vựng* (tối đa 3 từ: kana, kanji, romaji, nghĩa). Mỗi từ có 🔊, **+ Thêm thẻ** (lưu ngay vào topic *Hỏi nhanh*: mặt trước kana, nghĩa Việt / Anh, ví dụ lấy từ câu trả lời, kanji ghi trong note) và **✎** (điền sẵn form để sửa trước khi lưu). Từ đã có trong bộ thẻ hiện *✓ Đã có thẻ*. Nguồn NVIDIA cần deploy lại worker (`wrangler deploy`) mới có khối này.
   - **💾 Lưu thành thẻ** — biến câu trả lời thành flashcard mới (điền sẵn form Thêm thẻ, bạn xem lại rồi mới lưu).
   - Ưu tiên **độ chính xác** hơn tốc độ: nhiệt độ thấp, không tắt "thinking", ví dụ ưu tiên dùng lại từ đã có trong bộ thẻ của bạn. App còn tự đối chiếu câu bạn hỏi với câu model sửa — lệch nhau mà model bảo "đúng rồi" thì vẫn báo có lỗi. Model không chắc thì hiện dòng cảnh báo ⚠ thay vì đoán bừa.
   - Dùng chung nguồn AI và trình độ N5/N4 với tab Trò chuyện. Lịch sử hỏi đáp lưu trong máy (40 lượt gần nhất), bấm 🗑 để xoá.
