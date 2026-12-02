@@ -190,6 +190,86 @@
   .detail-rom{text-align:center;font-size:22px;color:var(--muted);margin-bottom:8px}
   .detail-mean{text-align:center;font-size:16px;margin:12px 0 0}
 
+  /* ================= KANJI: gia đình bộ thủ (Bảng chữ → 漢 Kanji) =================
+     Mọi class mang tiền tố kj- vì app đã có .cell/.card/.tab — đừng bỏ tiền tố.
+     --fc = màu của gia đình đang xem, đặt inline trên khối chứa. */
+  :root{--kj-coral:#D85A30;--kj-green:#5A8A1E;--kj-teal:#16856A;--kj-amber:#B06D10}
+  @media (prefers-color-scheme: dark){:root{--kj-coral:#F0997B;--kj-green:#97C459;--kj-teal:#5DCAA5;--kj-amber:#EF9F27}}
+  .kj-overall{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 4px}
+  .kj-bar{display:block;height:6px;width:120px;background:var(--line);border-radius:3px;overflow:hidden}
+  .kj-bar i{display:block;height:100%;background:var(--fc,var(--kanji));border-radius:3px}
+  .kj-fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:6px}
+  .kj-fam{display:flex;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+  .kj-fam:hover{border-color:var(--fc)}
+  .kj-fam-r{font-size:42px;line-height:1;color:var(--fc);font-weight:600;flex:none}
+  .kj-fam-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .kj-fam-t small{color:var(--muted);font-size:12px}
+  .kj-fam .kj-bar{width:100%}
+  .kj-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .kj-top .btn[disabled],.kj-foot .btn[disabled]{opacity:.6;cursor:default}
+  .kj-intro{display:flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+  .kj-intro-r{font-size:52px;line-height:1;color:var(--fc);font-weight:600;flex:none}
+  .kj-intro p{margin:0;font-size:14px}
+  .kj-intro .kj-tip{color:var(--muted);font-size:13px;margin-top:4px}
+  .kj-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+  .kj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+  .kj-cell{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 4px 8px;cursor:pointer;color:var(--ink);font:inherit}
+  .kj-cell:hover{border-color:var(--muted)}
+  .kj-cell[aria-current="true"]{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc)}
+  .kj-k{font-size:32px;line-height:1.15}
+  .kj-m{font-size:12px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kj-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line)}
+  .kj-dot.learning{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 35%,transparent)}
+  .kj-dot.known{border-color:var(--ok);background:var(--ok)}
+  .kj-famprog,.kj-legend{font-size:12px;color:var(--muted);margin:10px 2px 0}
+  .kj-legend{display:flex;gap:12px;flex-wrap:wrap}
+  .kj-legend .kj-dot{position:static;display:inline-block;vertical-align:-1px;margin-right:4px}
+  .kj-detail{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:sticky;top:12px}
+  .kj-dtop{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px}
+  .kj-stage svg{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+  .kj-ctrl{display:flex;gap:6px;justify-content:center;margin-top:8px}
+  .kj-status{text-align:center;font-size:12px;color:var(--muted);min-height:18px;margin-top:4px}
+  .kj-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .kj-big{font-size:34px;font-weight:600;line-height:1.1}
+  .kj-mean{font-size:18px;font-weight:600}
+  .kj-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .kj-pill{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+  .kj-pill.hv{background:color-mix(in srgb,var(--fc) 14%,transparent);border-color:transparent;color:var(--fc);font-weight:700}
+  .kj-pill.known{color:var(--ok);border-color:var(--ok)}
+  .kj-pill.learning{color:var(--fc);border-color:var(--fc)}
+  .kj-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;margin:12px 0 2px}
+  .kj-rds{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+  .kj-rds b{font-size:11px;color:var(--muted);font-weight:700;min-width:30px}
+  .kj-oku{color:var(--muted)}
+  .kj-say{border:0;background:transparent;padding:2px 4px;cursor:pointer;font-size:13px;color:var(--muted)}
+  .kj-say:hover{color:var(--fc)}
+  .kj-vocab{list-style:none;margin:0;padding:0}
+  .kj-vocab li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .kj-vocab li:last-child{border-bottom:0}
+  .kj-vocab .w{font-size:17px}
+  .kj-vocab .r{color:var(--muted);font-size:13px}
+  .kj-vocab .vi{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+  .kj-ex{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kj-ex-ja{font-size:19px;line-height:2.1}
+  .kj-ex-ja rt{font-size:10px;color:var(--muted);letter-spacing:0}
+  .kj-ex-ja .kj-hl{color:var(--fc);font-weight:700}
+  .kj-ex-ja .kj-hl rt{color:var(--fc)}
+  .kj-ex-tr{font-size:14px;margin-top:2px}
+  .kj-ex-pt{font-size:13px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+  .kj-note{margin-top:10px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:13px}
+  .kj-rel{display:flex;flex-wrap:wrap;gap:6px}
+  .kj-chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .kj-chip:hover{border-color:var(--fc)}
+  .kj-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .kj-credit{font-size:12px;color:var(--muted);text-align:center;margin-top:24px}
+  .kj-credit a{color:inherit}
+  @media (max-width:760px){ .kj-layout{grid-template-columns:minmax(0,1fr)} .kj-detail{position:static} }
+  @media (max-width:480px){
+    .kj-dtop{grid-template-columns:minmax(0,1fr)} .kj-stage{max-width:240px;margin:0 auto}
+    .kj-foot{display:grid;grid-template-columns:1fr 1fr} .kj-foot .kj-main{grid-column:1/-1;order:-1}
+    .kj-intro{gap:12px;padding:10px 12px} .kj-intro-r{font-size:40px}
+  }
+
   /* ---- Hỏi nhanh ----
      MỘT panel dùng cho cả hai kích thước màn: desktop neo góc phải như hộp thoại
      nhỏ, mobile trượt lên thành bottom sheet gần full màn. Làm hai bản riêng thì
@@ -436,6 +516,7 @@
       <div class="seg" id="chart-script-toggle">
         <button class="seg-btn active" data-script="hiragana">あ Hiragana</button>
         <button class="seg-btn" data-script="katakana">ア Katakana</button>
+        <button class="seg-btn" data-script="kanji">漢 Kanji</button>
       </div>
     </div>
     <p class="center" style="color:var(--muted);margin:0 0 14px"><small class="muted" id="chart-hint"></small></p>
@@ -752,6 +833,21 @@ vi:{
   'chart.hint.kata':'Bảng chữ Katakana. Nhấn vào từng chữ để xem cách đọc và 🔊 nghe.',
   'chart.h.basic':'Âm cơ bản (Gojūon)','chart.h.daku':'Âm đục &amp; bán đục (Dakuten / Handakuten)',
   'chart.h.yoon':'Âm ghép (Yōon)','chart.tip':'Mẹo nhớ',
+  'chart.hint.kanji':'Học kanji theo gia đình bộ thủ: học một bộ là mở được cả nhóm chữ. Đưa vào ôn tập để SRS nhắc bạn đúng lúc.',
+  'kj.loading':'Đang tải dữ liệu kanji…','kj.loadfail':'Không tải được dữ liệu kanji (kanji.js). Kiểm tra mạng rồi mở lại.',
+  'kj.overall':'Đã thuộc {m}/{n} chữ kanji',
+  'kj.pos.left':'Bộ nằm bên trái','kj.pos.top':'Bộ nằm trên đầu','kj.pos.multi':'Bộ nằm nhiều vị trí',
+  'kj.at.left':'thường nằm bên trái','kj.at.top':'thường nằm trên đầu','kj.at.multi':'nằm bên trái, trên đầu hoặc ở giữa',
+  'kj.count':'{n} chữ','kj.prog':'Đã thuộc {m}/{n}','kj.inrev':'{n} đang ôn',
+  'kj.back':'← Mục lục bộ thủ','kj.radical':'Bộ {name}',
+  'kj.add.fam':'+ Đưa {n} chữ vào ôn tập','kj.add.done':'✓ Cả gia đình đã trong ôn tập','kj.add.one':'+ Thêm vào ôn tập',
+  'kj.added':'Đã thêm {n} thẻ kanji. Ôn ở tab Học → Ôn tập (Phân loại: Kanji).',
+  'kj.st.new':'Chưa ôn','kj.st.learning':'Đang ôn','kj.st.known':'Đã thuộc',
+  'kj.strokes':'{n} nét','kj.parts':'Cấu tạo','kj.story':'Câu chuyện ghi nhớ','kj.vocab':'Từ vựng','kj.ex':'Dùng trong câu','kj.rel':'Họ hàng',
+  'kj.rel.fam':'cũng có bộ {r}','kj.rel.via':'chung {p}',
+  'kj.play':'▶ Viết','kj.sprev':'Nét trước','kj.snext':'Nét sau','kj.s.idle':'Bấm ▶ Viết để xem','kj.s.n':'Nét {i}/{n}','kj.s.rad':' · bộ {r}',
+  'kj.svg':'Thứ tự nét chữ {k}','kj.prev':'← Chữ trước','kj.next':'Chữ sau →',
+  'kj.credit':'Thứ tự nét: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, giấy phép <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Câu chuyện ghi nhớ là công cụ giúp nhớ, không phải lúc nào cũng đúng nguồn gốc chữ.',
   'kana.daku':'Âm đục (dakuten)','kana.handaku':'Âm bán đục (handakuten)',
   'kana.yoon':'Âm ghép (yōon)','kana.basic':'Âm cơ bản (gojūon)',
 
@@ -914,6 +1010,21 @@ en:{
   'chart.hint.kata':'Katakana chart. Tap any character for its reading and 🔊 audio.',
   'chart.h.basic':'Basic sounds (Gojūon)','chart.h.daku':'Voiced &amp; semi-voiced (Dakuten / Handakuten)',
   'chart.h.yoon':'Contracted sounds (Yōon)','chart.tip':'Memory tip',
+  'chart.hint.kanji':'Learn kanji by radical family: learn one radical and a whole group of characters opens up. Add them to review and SRS will remind you at the right time.',
+  'kj.loading':'Loading kanji data…','kj.loadfail':'Could not load the kanji data (kanji.js). Check your connection and open it again.',
+  'kj.overall':'Known {m}/{n} kanji',
+  'kj.pos.left':'Radical on the left','kj.pos.top':'Radical on top','kj.pos.multi':'Radical in several positions',
+  'kj.at.left':'usually on the left','kj.at.top':'usually on top','kj.at.multi':'on the left, on top or in the middle',
+  'kj.count':'{n} kanji','kj.prog':'Known {m}/{n}','kj.inrev':'{n} in review',
+  'kj.back':'← Radical index','kj.radical':'{name} radical',
+  'kj.add.fam':'+ Add {n} kanji to review','kj.add.done':'✓ Whole family is in review','kj.add.one':'+ Add to review',
+  'kj.added':'Added {n} kanji cards. Review them in Study → Review (Script: Kanji).',
+  'kj.st.new':'Not in review','kj.st.learning':'Learning','kj.st.known':'Known',
+  'kj.strokes':'{n} strokes','kj.parts':'Parts','kj.story':'Memory story','kj.vocab':'Vocabulary','kj.ex':'In a sentence','kj.rel':'Relatives',
+  'kj.rel.fam':'also has {r}','kj.rel.via':'shares {p}',
+  'kj.play':'▶ Write','kj.sprev':'Previous stroke','kj.snext':'Next stroke','kj.s.idle':'Press ▶ Write to watch','kj.s.n':'Stroke {i}/{n}','kj.s.rad':' · radical {r}',
+  'kj.svg':'Stroke order of {k}','kj.prev':'← Previous','kj.next':'Next →',
+  'kj.credit':'Stroke order: <a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a> © Ulrich Apel, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Memory stories are memory aids and do not always match the true origin of a character.',
   'kana.daku':'Voiced sound (dakuten)','kana.handaku':'Semi-voiced sound (handakuten)',
   'kana.yoon':'Contracted sound (yōon)','kana.basic':'Basic sound (gojūon)',
 
@@ -1241,7 +1352,7 @@ const KANA_ROMAJI={'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka',
  'にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
  'りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo',
  'びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo'};
-let chartScript = (prefs.chartScript==='katakana') ? 'katakana' : 'hiragana';
+let chartScript = ['katakana','kanji'].includes(prefs.chartScript) ? prefs.chartScript : 'hiragana';
 function chartCell(base){
   if(!base) return '<div class="cell empty"></div>';
   const disp = chartScript==='katakana' ? hiraToKata(base) : base;   // layout hiragana, hiển thị theo script chọn
@@ -1252,8 +1363,10 @@ function chartGrid(rows,cls){
 }
 function renderChart(){
   const isKata = chartScript==='katakana';
-  $('chart-hint').textContent = t(isKata?'chart.hint.kata':'chart.hint.hira');
   document.querySelectorAll('#chart-script-toggle .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.script===chartScript));
+  if(chartScript==='kanji'){ $('chart-hint').textContent=t('chart.hint.kanji'); renderKanji(); return; }
+  kjStopAnim();
+  $('chart-hint').textContent = t(isKata?'chart.hint.kata':'chart.hint.hira');
   $('chart-body').innerHTML =
     '<div class="chart-h">'+t('chart.h.basic')+'</div>'+chartGrid(GOJUON)+
     '<div class="chart-h">'+t('chart.h.daku')+'</div>'+chartGrid(DAKUTEN.concat(HANDAKUTEN))+
@@ -1288,6 +1401,280 @@ function closeChartModal(){ $('chart-modal').classList.add('hide'); }
 $('chart-body').addEventListener('click',e=>{ const b=e.target.closest('[data-char]'); if(b) openChartDetail(b.getAttribute('data-char'), b.getAttribute('data-base')); });
 $('chart-modal-close').onclick=closeChartModal;
 $('chart-modal').addEventListener('click',e=>{ if(e.target===$('chart-modal')) closeChartModal(); });
+
+/* ---------------- Kanji: gia đình bộ thủ (Bảng chữ → 漢 Kanji) ----------------
+   Dữ liệu ở kanji.js, nạp lười lần đầu mở (để index.html không phình theo số chữ).
+   Tiến độ KHÔNG lưu riêng: một chữ "đã thuộc" khi thẻ kanji của nó trong bộ thẻ có
+   khoảng ôn SRS ≥ KJ_KNOWN_DAYS ngày. Nhờ vậy tiến độ đi theo Google Sheet sang
+   mọi máy, và không ai tự bấm "đã thuộc" cho một chữ mình chưa nhớ. */
+const KJ_KNOWN_DAYS=7;
+let kjFam = Number.isInteger(prefs.kjFam) ? prefs.kjFam : -1;   // -1 = mục lục bộ thủ
+let kjSel = 0, kjLoading = null;
+let kjTimer = null, kjDelay = null, kjStep = 0, kjPaths = [], kjNums = [], kjRad = [];
+const kjData = () => window.NIHONGO_KANJI;
+const kjL = o => o ? (o[lang] ?? o.vi ?? '') : '';
+const kjReduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function kjLoad(){
+  if(kjData()) return Promise.resolve();
+  if(!kjLoading) kjLoading = new Promise((res,rej)=>{
+    const s=document.createElement('script'); s.src='kanji.js';
+    s.onload=res; s.onerror=()=>{ kjLoading=null; s.remove(); rej(); };
+    document.head.appendChild(s);
+  });
+  return kjLoading;
+}
+function kjCard(ch){ return cards.find(c=>c.type==='kanji' && c.char===ch); }
+function kjState(ch){
+  const c=kjCard(ch); if(!c) return 'new';
+  return (c.srs && (c.srs.interval||0)>=KJ_KNOWN_DAYS) ? 'known' : 'learning';
+}
+function kjCounts(list){
+  let known=0, learning=0;
+  list.forEach(ch=>{ const s=kjState(ch); if(s==='known') known++; else if(s==='learning') learning++; });
+  return {known, learning, total:list.length};
+}
+const kjPct = c => c.total ? Math.round(c.known/c.total*100) : 0;
+function kjProgText(c){ return t('kj.prog',{m:c.known,n:c.total}) + (c.learning ? ' · '+t('kj.inrev',{n:c.learning}) : ''); }
+const kjKun = x => x.split('.');            // 'やす.む' → ['やす','む']
+const kjKunPlain = x => x.replace('.','');
+/* Câu ví dụ viết {漢字|かな}: dựng <ruby> cho furigana, tô màu từ chứa chữ đang học.
+   kjExKana / kjExPlain cho TTS và cho thẻ ôn tập (đọc bằng kana thì giọng máy không đoán sai âm). */
+const KJ_RUBY=/\{([^|}]+)\|([^}]+)\}/g;
+function kjExHtml(ja, ch){
+  let out='', last=0;
+  for(const m of ja.matchAll(KJ_RUBY)){
+    out+=esc(ja.slice(last,m.index));
+    out+=`<ruby${m[1].includes(ch)?' class="kj-hl"':''}>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>`;
+    last=m.index+m[0].length;
+  }
+  return out+esc(ja.slice(last));
+}
+const kjExKana  = ja => ja.replace(KJ_RUBY,'$2');
+const kjExPlain = ja => ja.replace(KJ_RUBY,'$1');
+function kjFamColor(f){ return `var(--kj-${f.color})`; }
+
+/* ---- Thẻ ôn tập: định dạng giống thẻ có sẵn (nghĩa "Việt / Anh") ---- */
+function kjMakeCard(ch, f){
+  const k=kjData().kanji[ch];
+  const rd=[k.on.join('、'), k.kun.map(x=>{ const [a,b]=kjKun(x); return b ? `${a}(${b})` : a; }).join('、')].filter(Boolean).join(' ・ ');
+  const vocab=k.vocab.map(v=>`${v[0]} (${v[1]}) ${v[2]}`).join(' · ');
+  const note=[k.parts.map(p=>`${p[0]} ${p[1]}`).join(' + ')+' — '+k.story.vi, 'Từ: '+vocab, k.note ? '💡 '+k.note.vi : ''].filter(Boolean).join(' ');
+  // Ví dụ theo đúng kiểu thẻ có sẵn: "câu (phiên âm) — nghĩa"
+  const example = k.ex
+    ? `${kjExPlain(k.ex.ja)} (${kjExKana(k.ex.ja)}) — ${k.ex.vi} / ${k.ex.en}`
+    : k.vocab.map(v=>`${v[0]} (${v[1]}) ${v[2]} / ${v[3]}`).join(' · ');
+  return { id:id(), type:'kanji', topic:`Kanji · ${f.r} ${f.name.vi}`, char:ch, reading:rd,
+    meaning:`${k.hv} — ${k.mean.vi} / ${k.mean.en}`, example, note };
+}
+function kjAdd(chars, f){
+  let n=0;
+  chars.forEach(ch=>{ if(!kjCard(ch)){ cards.push(kjMakeCard(ch,f)); n++; } });
+  if(!n) return;
+  save(); updateDueBadge(); toast(t('kj.added',{n}));
+  renderKanji({play:false});
+}
+
+/* ---- Vẽ ---- */
+function renderKanji(opts){
+  const body=$('chart-body');
+  if(!kjData()){
+    body.innerHTML=`<p class="center"><small class="muted">${esc(t('kj.loading'))}</small></p>`;
+    kjLoad().then(()=>{ if(curView==='chart' && chartScript==='kanji') renderKanji(opts); })
+            .catch(()=>{ if(chartScript==='kanji') body.innerHTML=`<p class="center"><small class="muted">${esc(t('kj.loadfail'))}</small></p>`; });
+    return;
+  }
+  if(kjFam<0 || kjFam>=kjData().radicals.length) renderKjIndex(); else renderKjFamily(opts);
+}
+function renderKjIndex(){
+  kjStopAnim();
+  const D=kjData();
+  const tot=kjCounts([...new Set(D.radicals.flatMap(f=>f.kanji))]);
+  let h=`<div class="kj-overall"><span>${esc(t('kj.overall',{m:tot.known,n:tot.total}))}</span><span class="kj-bar"><i style="width:${kjPct(tot)}%"></i></span></div>`;
+  ['left','top','multi'].forEach(pos=>{
+    const fams=D.radicals.map((f,i)=>[f,i]).filter(([f])=>f.pos===pos);
+    if(!fams.length) return;
+    h+=`<div class="chart-h">${esc(t('kj.pos.'+pos))}</div><div class="kj-fams">`;
+    fams.forEach(([f,i])=>{
+      const c=kjCounts(f.kanji);
+      h+=`<button class="kj-fam" data-kj-fam="${i}" style="--fc:${kjFamColor(f)}">
+        <span class="kj-fam-r" lang="ja">${esc(f.r)}</span>
+        <span class="kj-fam-t"><b>${esc(t('kj.radical',{name:kjL(f.name)}))}</b>
+          <small>${esc(kjL(f.mean))} · ${esc(t('kj.count',{n:f.kanji.length}))}</small>
+          <span class="kj-bar"><i style="width:${kjPct(c)}%"></i></span>
+          <small>${esc(kjProgText(c))}</small></span></button>`;
+    });
+    h+='</div>';
+  });
+  h+=`<p class="kj-credit">${t('kj.credit')}</p>`;
+  $('chart-body').innerHTML=h;
+}
+function renderKjFamily(opts){
+  const D=kjData(), f=D.radicals[kjFam];
+  if(kjSel>=f.kanji.length) kjSel=0;
+  const c=kjCounts(f.kanji), missing=f.kanji.filter(ch=>!kjCard(ch)).length;
+  let h=`<div class="kj-top">
+      <button class="btn ghost sm" data-kj-back>${esc(t('kj.back'))}</button>
+      <button class="btn sm" data-kj-addfam${missing?'':' disabled'}>${esc(missing?t('kj.add.fam',{n:missing}):t('kj.add.done'))}</button>
+    </div>
+    <div style="--fc:${kjFamColor(f)}">
+    <div class="kj-intro"><div class="kj-intro-r" lang="ja">${esc(f.r)}</div><div>
+      <p><b>${esc(t('kj.radical',{name:kjL(f.name)}))}</b> (<span lang="ja">${esc(f.full)}</span>) · ${esc(kjL(f.mean))} · ${esc(t('kj.at.'+f.pos))}</p>
+      <p>${esc(kjL(f.hint))}</p><p class="kj-tip">✍️ ${esc(kjL(f.tip))}</p></div></div>
+    <div class="kj-layout"><div><div class="kj-grid">`;
+  f.kanji.forEach((ch,i)=>{
+    const k=D.kanji[ch], st=kjState(ch);
+    h+=`<button class="kj-cell" data-kj-pick="${i}" aria-current="${i===kjSel}" aria-label="${esc(ch+', '+kjL(k.mean)+', '+t('kj.st.'+st))}">
+      <span class="kj-dot ${st}"></span><span class="kj-k" lang="ja">${esc(ch)}</span><span class="kj-m">${esc(kjL(k.mean))}</span></button>`;
+  });
+  h+=`</div><div class="kj-famprog">${esc(kjProgText(c))}</div>
+    <div class="kj-legend">${['new','learning','known'].map(s=>`<span><span class="kj-dot ${s}"></span>${esc(t('kj.st.'+s))}</span>`).join('')}</div>
+    </div><article class="kj-detail" id="kj-detail" aria-live="polite"></article></div></div>
+    <p class="kj-credit">${t('kj.credit')}</p>`;
+  $('chart-body').innerHTML=h;
+  kjPick(kjSel, opts);
+}
+/* Chữ trong cùng bộ dữ liệu có chung thành phần với chữ đang xem.
+   - Thành phần là bộ thủ của một gia đình khác → gợi ý mở gia đình đó (休 có 木).
+   - Thành phần khác (主, 寸…) → các chữ cũng chứa nó (住 ↔ 柱). */
+function kjRelatives(ch){
+  const D=kjData(), k=D.kanji[ch], rads=new Set(D.radicals.map(f=>f.r)), out=[], seen=new Set([ch]);
+  D.radicals.forEach((f,i)=>{ if(i!==kjFam && k.parts.some(p=>p[0]===f.r)) out.push({fam:i, label:`${f.r} ${kjL(f.name)}`, why:t('kj.rel.fam',{r:f.r})}); });
+  k.parts.forEach(p=>{
+    if(rads.has(p[0])) return;
+    for(const [c2,k2] of Object.entries(D.kanji)){
+      if(seen.has(c2) || !k2.parts.some(q=>q[0]===p[0])) continue;
+      seen.add(c2); out.push({ch:c2, label:`${c2} ${kjL(k2.mean)}`, why:t('kj.rel.via',{p:p[0]})});
+    }
+  });
+  return out;
+}
+function kjGoto(ch){
+  const D=kjData();
+  const fi=D.radicals.findIndex(f=>f.kanji.includes(ch)); if(fi<0) return;
+  kjFam=fi; kjSel=D.radicals[fi].kanji.indexOf(ch); prefs.kjFam=kjFam; savePrefs();
+  renderKjFamily(); $('chart-body').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function kjPick(i, opts){
+  const D=kjData(), f=D.radicals[kjFam]; kjSel=i;
+  const ch=f.kanji[i], k=D.kanji[ch], S=D.strokes[ch], st=kjState(ch);
+  document.querySelectorAll('#chart-body [data-kj-pick]').forEach(b=>b.setAttribute('aria-current', String(+b.dataset.kjPick===i)));
+  const say = w => `<button class="kj-say" data-speak="${esc(w)}" aria-label="🔊 ${esc(w)}">🔊</button>`;
+  const rdRow=(lbl,arr,fmt)=> arr.length ? `<div class="kj-rds"><b>${lbl}</b>${arr.map(fmt).join('')}</div>` : '';
+  const rel=kjRelatives(ch);
+  const main = st==='new'
+    ? `<button class="btn sm kj-main" data-kj-addone>${esc(t('kj.add.one'))}</button>`
+    : `<span class="kj-pill kj-main ${st}" style="justify-self:center">${esc(t('kj.st.'+st))}</span>`;
+  $('kj-detail').innerHTML=`
+    <div class="kj-dtop">
+      <div>
+        <div class="kj-stage" id="kj-stage"></div>
+        <div class="kj-ctrl">
+          <button class="btn ghost sm" data-kj-stroke="-1" aria-label="${esc(t('kj.sprev'))}">‹</button>
+          <button class="btn ghost sm" data-kj-stroke="play">${esc(t('kj.play'))}</button>
+          <button class="btn ghost sm" data-kj-stroke="1" aria-label="${esc(t('kj.snext'))}">›</button>
+        </div>
+        <div class="kj-status" id="kj-status"></div>
+      </div>
+      <div>
+        <div class="kj-hd"><span class="kj-big" lang="ja">${esc(ch)}</span><span class="kj-mean">${esc(kjL(k.mean))}</span></div>
+        <div class="kj-pills"><span class="kj-pill hv">${esc(k.hv)}</span><span class="kj-pill">${esc(t('kj.strokes',{n:S.p.length}))}</span></div>
+        <div class="kj-lbl">On · Kun</div>
+        ${rdRow('On', k.on, x=>`<span lang="ja">${esc(x)}${say(x)}</span>`)}
+        ${rdRow('Kun', k.kun, x=>{ const [a,b]=kjKun(x); return `<span lang="ja">${esc(a)}${b?`<span class="kj-oku">${esc(b)}</span>`:''}${say(kjKunPlain(x))}</span>`; })}
+        <div class="kj-lbl">${esc(t('kj.parts'))}</div>
+        <div lang="ja">${k.parts.map(p=>`${esc(p[0])} <span lang="${lang}">${esc(lang==='en'?p[2]:p[1])}</span>`).join(' + ')}</div>
+        <div class="kj-lbl">${esc(t('kj.story'))}</div>
+        <div>${esc(kjL(k.story))}</div>
+      </div>
+    </div>
+    <div class="kj-lbl">${esc(t('kj.vocab'))}</div>
+    <ul class="kj-vocab">${k.vocab.map(v=>`<li><span class="w" lang="ja">${esc(v[0])}</span><span class="r" lang="ja">${esc(v[1])}</span>${say(v[1])}<span class="vi">${esc(lang==='en'?v[3]:v[2])}</span></li>`).join('')}</ul>
+    ${k.ex ? `<div class="kj-lbl">${esc(t('kj.ex'))}</div>
+      <div class="kj-ex">
+        <div class="kj-ex-ja" lang="ja">${kjExHtml(k.ex.ja, ch)}${say(kjExKana(k.ex.ja))}</div>
+        <div class="kj-ex-tr">${esc(kjL(k.ex))}</div>
+        ${k.ex.pt ? `<div class="kj-ex-pt">🧩 ${esc(kjL(k.ex.pt))}</div>` : ''}
+      </div>` : ''}
+    ${k.note ? `<div class="kj-note">💡 ${esc(kjL(k.note))}</div>` : ''}
+    ${rel.length ? `<div class="kj-lbl">${esc(t('kj.rel'))}</div><div class="kj-rel">${rel.map(r=>
+        `<button class="kj-chip" ${r.fam!=null?`data-kj-fam="${r.fam}"`:`data-kj-goto="${esc(r.ch)}"`} title="${esc(r.why)}"><span lang="ja">${esc(r.label)}</span></button>`).join('')}</div>` : ''}
+    <div class="kj-foot">
+      <button class="btn ghost sm" data-kj-nav="-1">${esc(t('kj.prev'))}</button>
+      ${main}
+      <button class="btn ghost sm" data-kj-nav="1">${esc(t('kj.next'))}</button>
+    </div>`;
+  kjBuildStage(ch, kjFamColor(f));
+  // Tự chạy animation khi CHỌN chữ — không chạy lại khi chỉ vẽ lại vì vừa thêm thẻ.
+  clearTimeout(kjDelay);
+  if(opts && opts.play===false) kjShow(kjPaths.length);
+  else if(kjReduce()) kjShow(kjPaths.length);
+  else kjDelay=setTimeout(kjPlay, 250);
+}
+function kjStopAnim(){ clearInterval(kjTimer); clearTimeout(kjDelay); }
+function kjBuildStage(ch, color){
+  kjStopAnim();
+  const NS='http://www.w3.org/2000/svg', st=$('kj-stage'), data=kjData().strokes[ch];
+  const s=document.createElementNS(NS,'svg');
+  s.setAttribute('viewBox','0 0 109 109'); s.setAttribute('role','img'); s.setAttribute('aria-label',t('kj.svg',{k:ch}));
+  const grid='color-mix(in srgb,var(--ink) 14%,transparent)', ghost='color-mix(in srgb,var(--ink) 13%,transparent)';
+  s.innerHTML=`<rect x="2" y="2" width="105" height="105" rx="6" fill="none" stroke="${grid}" stroke-width="0.6"/>
+    <line x1="54.5" y1="2" x2="54.5" y2="107" stroke="${grid}" stroke-dasharray="2 2" stroke-width="0.5"/>
+    <line x1="2" y1="54.5" x2="107" y2="54.5" stroke="${grid}" stroke-dasharray="2 2" stroke-width="0.5"/>`;
+  kjRad=data.r; kjPaths=[]; kjNums=[]; kjStep=0;
+  const mk=(d,stroke,w)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); p.setAttribute('fill','none');
+    p.setAttribute('stroke',stroke); p.setAttribute('stroke-width',w); p.setAttribute('stroke-linecap','round'); p.setAttribute('stroke-linejoin','round'); return p; };
+  data.p.forEach(d=>s.appendChild(mk(d,ghost,'3')));
+  data.p.forEach((d,i)=>{
+    const isR=kjRad.includes(i), p=mk(d, isR?color:'var(--ink)', '3.6');
+    s.appendChild(p); kjPaths.push(p);
+    const m=d.match(/M([\d.]+),([\d.]+)/), tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x', +m[1]-3.5); tx.setAttribute('y', +m[2]-2); tx.setAttribute('font-size','7');
+    tx.setAttribute('fill', isR?color:'var(--muted)'); tx.textContent=i+1; tx.style.opacity=0;
+    s.appendChild(tx); kjNums.push(tx);
+  });
+  st.innerHTML=''; st.appendChild(s);
+  kjPaths.forEach(p=>{ const L=p.getTotalLength(); p.dataset.L=L; p.style.strokeDasharray=L; p.style.strokeDashoffset=L; });
+  kjShow(0);
+}
+const KJ_STEP_MS=650;
+function kjShow(n, anim){
+  kjStep=n;
+  kjPaths.forEach((p,i)=>{
+    p.style.transition=(anim && i===n-1) ? `stroke-dashoffset ${Math.round(KJ_STEP_MS*0.8)}ms ease` : 'none';
+    p.style.strokeDashoffset = i<n ? 0 : p.dataset.L;
+    kjNums[i].style.opacity = i<n ? 1 : 0;
+  });
+  const f=kjData().radicals[kjFam], el=$('kj-status');
+  if(el) el.textContent = n===0 ? t('kj.s.idle') : t('kj.s.n',{i:n,n:kjPaths.length}) + (kjRad.includes(n-1) ? t('kj.s.rad',{r:f.r}) : '');
+}
+function kjPlay(){
+  kjStopAnim(); kjShow(0); let i=0;
+  kjTimer=setInterval(()=>{ i++; kjShow(i,true); if(i>=kjPaths.length) clearInterval(kjTimer); }, KJ_STEP_MS);
+}
+$('chart-body').addEventListener('click',e=>{
+  if(chartScript!=='kanji' || !kjData()) return;
+  const b=e.target.closest('[data-kj-fam],[data-kj-back],[data-kj-pick],[data-kj-addfam],[data-kj-addone],[data-kj-nav],[data-kj-goto],[data-kj-stroke]');
+  if(!b) return;
+  const D=kjData(), d=b.dataset;
+  if(d.kjFam!=null){ kjFam=+d.kjFam; kjSel=0; prefs.kjFam=kjFam; savePrefs(); renderKjFamily(); $('chart-body').scrollIntoView({block:'start',behavior:'smooth'}); return; }
+  if(d.kjBack!=null){ kjFam=-1; prefs.kjFam=-1; savePrefs(); renderKjIndex(); return; }
+  if(d.kjGoto!=null){ kjGoto(d.kjGoto); return; }
+  const f=D.radicals[kjFam]; if(!f) return;
+  if(d.kjAddfam!=null){ kjAdd(f.kanji, f); return; }
+  if(d.kjAddone!=null){ kjAdd([f.kanji[kjSel]], f); return; }
+  if(d.kjNav!=null){ kjPick((kjSel + +d.kjNav + f.kanji.length) % f.kanji.length); return; }
+  if(d.kjPick!=null){
+    kjPick(+d.kjPick);
+    // Màn hẹp: khung chi tiết nằm dưới lưới — kéo nó lên, đừng bắt người học tự cuộn đi tìm.
+    if(matchMedia('(max-width:760px)').matches) $('kj-detail').scrollIntoView({block:'start',behavior:'smooth'});
+    return;
+  }
+  if(d.kjStroke!=null){
+    if(d.kjStroke==='play'){ kjPlay(); return; }
+    kjStopAnim(); const n=Math.max(0, Math.min(kjPaths.length, kjStep + +d.kjStroke));
+    kjShow(n, +d.kjStroke>0);
+  }
+});
 
 /* ---------------- Học: 2 chế độ trong cùng 1 tab (Lướt thẻ ⇄ Ôn tập SRS) ----------------
    Hai chế độ dùng chung bộ lọc Phân loại / Topic; chỉ đổi phần thân hiển thị. */
