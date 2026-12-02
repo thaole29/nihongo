@@ -848,7 +848,7 @@ vi:{
   'ask.verdict.ok':'✓ Viết đúng','ask.verdict.bad':'✗ Có lỗi',
   'ask.verdict.awkward':'△ Không sai nhưng người Nhật ít nói vậy',
   'ask.savecard':'💾 Lưu thành thẻ','ask.nokey':'Chưa cấu hình nguồn AI',
-  'ask.nokey.sub':'Hỏi nhanh dùng chung nguồn AI với tab Trò chuyện.','ask.opencfg':'⚙️ Mở Cài đặt AI',
+  'ask.nokey.sub':'Hỏi nhanh ưu tiên Gemini (dán key trong Cài đặt AI); chưa có key thì dùng NVIDIA.','ask.opencfg':'⚙️ Mở Cài đặt AI',
   'ask.empty':'Hỏi bất cứ điều gì về tiếng Nhật',
   'ask.empty.sub':'Bằng tiếng Việt cũng được. Bôi đen chữ Nhật ở bất kỳ đâu trong app để hỏi ngay về chỗ đó.',
   'ask.sample1':'「わたしはがくせいです」 viết vậy đúng không?',
@@ -1010,7 +1010,7 @@ en:{
   'ask.verdict.ok':'✓ Correct','ask.verdict.bad':'✗ Has a mistake',
   'ask.verdict.awkward':'△ Not wrong, but Japanese people rarely say it this way',
   'ask.savecard':'💾 Save as a card','ask.nokey':'No AI source configured',
-  'ask.nokey.sub':'Quick ask shares the AI source with the Chat tab.','ask.opencfg':'⚙️ Open AI settings',
+  'ask.nokey.sub':'Quick ask prefers Gemini (paste a key in AI settings); without a key it uses NVIDIA.','ask.opencfg':'⚙️ Open AI settings',
   'ask.empty':'Ask anything about Japanese',
   'ask.empty.sub':'Select any Japanese text anywhere in the app to ask about that spot right away.',
   'ask.sample1':'Is 「わたしはがくせいです」 written correctly?',
@@ -2006,14 +2006,14 @@ async function sendChat(){
    đi đường kia, thay vì bắt người học tự mở ⚙️ Cài đặt AI đổi nguồn giữa chừng.
    CHỈ nhảy MỘT lần, và chỉ khi nguồn kia thật sự dùng được (có key / có worker),
    để không biến một lỗi cấu hình thành hai lần chờ. */
-function otherProviderReady(){
-  return chatProvider()==='nvidia' ? !!prefs.geminiKey : !!workerBase();
+function otherProviderReady(prov=chatProvider()){
+  return prov==='nvidia' ? !!prefs.geminiKey : !!workerBase();
 }
-async function withProviderFallback(primary, secondary){
+async function withProviderFallback(primary, secondary, prov=chatProvider()){
   try{ return await primary(); }
   catch(err){
-    if(!otherProviderReady()) throw err;
-    toast(t(chatProvider()==='nvidia' ? 't.fallgemini' : 't.fallnvidia'));
+    if(!otherProviderReady(prov)) throw err;
+    toast(t(prov==='nvidia' ? 't.fallgemini' : 't.fallnvidia'));
     return await secondary();
   }
 }
@@ -2304,6 +2304,13 @@ function saveAsk(){ try{ localStorage.setItem(ASK_KEY, JSON.stringify(askLog.sli
 /* Key nằm sẵn trong config.local.js thì lấy luôn. Trước đây chỉ openChat() làm
    việc này, nên mở thẳng Hỏi nhanh mà chưa vào tab Trò chuyện lần nào sẽ bị đòi
    dán key dù máy đã có. */
+/* Hỏi nhanh LUÔN ưu tiên Gemini khi máy có key, bất kể tab Trò chuyện đang chọn
+   nguồn nào. Vì sao: /ask để model suy nghĩ nên bên NVIDIA chậm hẳn (11–54s,
+   có lúc treo), trong khi Gemini trả lời trong vài giây. Chưa có key Gemini thì
+   mới đi NVIDIA; Gemini lỗi thì vẫn dự phòng sang NVIDIA như cũ. */
+function askProvider(){ return prefs.geminiKey ? 'gemini' : (workerBase() ? 'nvidia' : chatProvider()); }
+function askReady(){ return !!prefs.geminiKey || !!workerBase(); }
+
 function ensureLocalKey(){
   if(!prefs.geminiKey && window.NIHONGO_LOCAL_GEMINI_KEY){
     prefs.geminiKey=window.NIHONGO_LOCAL_GEMINI_KEY; savePrefs();
@@ -2617,7 +2624,7 @@ function askItemHtml(it,i){
 
 function renderAsk(){
   const box=$('ask-body');
-  if(!chatReady()){
+  if(!askReady()){
     box.innerHTML=`<div class="ask-hint">
         <div style="font-size:34px">🔑</div>
         <b>${esc(t('ask.nokey'))}</b><br>
@@ -2682,16 +2689,17 @@ async function sendAsk(){
     saveAsk(); renderAsk(); askStatus('');
     return;
   }
-  if(!chatReady()){ renderAsk(); return; }
+  if(!askReady()){ renderAsk(); return; }
   askBusy=true; askStatus(t('ask.searching'),true);
   inp.value=''; autoGrow(inp);
   askLog.push({q});
   if(askLog.length>ASK_MAX_ITEMS) askLog=askLog.slice(-ASK_MAX_ITEMS);
   saveAsk(); renderAsk();
   try{
-    const raw = chatProvider()==='nvidia'
-      ? await withProviderFallback(()=>askViaWorker(q), ()=>askViaGemini(q))
-      : await withProviderFallback(()=>askViaGemini(q), ()=>askViaWorker(q));
+    const prov=askProvider();
+    const raw = prov==='nvidia'
+      ? await withProviderFallback(()=>askViaWorker(q), ()=>askViaGemini(q), prov)
+      : await withProviderFallback(()=>askViaGemini(q), ()=>askViaWorker(q), prov);
     const a=verifyAsk(raw||{}, q);
     if(!a.answer_vi && !a.corrected) throw new Error(t('err.noanswer'));
     askLog[askLog.length-1].a=a;
