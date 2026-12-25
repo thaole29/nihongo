@@ -193,8 +193,8 @@
   /* ================= KANJI: gia đình bộ thủ (Bảng chữ → 漢 Kanji) =================
      Mọi class mang tiền tố kj- vì app đã có .cell/.card/.tab — đừng bỏ tiền tố.
      --fc = màu của gia đình đang xem, đặt inline trên khối chứa. */
-  :root{--kj-coral:#D85A30;--kj-green:#5A8A1E;--kj-teal:#16856A;--kj-amber:#B06D10}
-  @media (prefers-color-scheme: dark){:root{--kj-coral:#F0997B;--kj-green:#97C459;--kj-teal:#5DCAA5;--kj-amber:#EF9F27}}
+  :root{--kj-coral:#D85A30;--kj-green:#5A8A1E;--kj-teal:#16856A;--kj-amber:#B06D10;--kj-blue:#2F6DB0;--kj-red:#C0392B;--kj-purple:#7A4FB5;--kj-pink:#C2417A;--kj-slate:#4F6475;--kj-brown:#8A5A2B}
+  @media (prefers-color-scheme: dark){:root{--kj-coral:#F0997B;--kj-green:#97C459;--kj-teal:#5DCAA5;--kj-amber:#EF9F27;--kj-blue:#7FB2E5;--kj-red:#F08A80;--kj-purple:#B79BE8;--kj-pink:#EE8AB5;--kj-slate:#9DB3C4;--kj-brown:#D1A070}}
   .kj-overall{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--muted);margin:0 0 4px}
   .kj-bar{display:block;height:6px;width:120px;background:var(--line);border-radius:3px;overflow:hidden}
   .kj-bar i{display:block;height:100%;background:var(--fc,var(--kanji));border-radius:3px}
@@ -845,8 +845,8 @@ vi:{
   'chart.hint.kanji':'Học kanji theo gia đình bộ thủ: học một bộ là mở được cả nhóm chữ. Đưa vào ôn tập để SRS nhắc bạn đúng lúc.',
   'kj.loading':'Đang tải dữ liệu kanji…','kj.loadfail':'Không tải được dữ liệu kanji (kanji.js). Kiểm tra mạng rồi mở lại.',
   'kj.overall':'Đã thuộc {m}/{n} chữ kanji',
-  'kj.pos.left':'Bộ nằm bên trái','kj.pos.top':'Bộ nằm trên đầu','kj.pos.multi':'Bộ nằm nhiều vị trí',
-  'kj.at.left':'thường nằm bên trái','kj.at.top':'thường nằm trên đầu','kj.at.multi':'nằm bên trái, trên đầu hoặc ở giữa',
+  'kj.pos.left':'Bộ nằm bên trái','kj.pos.top':'Bộ nằm trên đầu','kj.pos.multi':'Bộ nằm nhiều vị trí','kj.pos.wrap':'Bộ bao quanh (trái + dưới)',
+  'kj.at.left':'thường nằm bên trái','kj.at.top':'thường nằm trên đầu','kj.at.multi':'nằm bên trái, trên đầu hoặc ở giữa','kj.at.wrap':'bao quanh bên trái và bên dưới',
   'kj.count':'{n} chữ','kj.prog':'Đã thuộc {m}/{n}','kj.inrev':'{n} đang ôn',
   'kj.back':'← Mục lục bộ thủ','kj.radical':'Bộ {name}',
   'kj.add.fam':'+ Đưa {n} chữ vào ôn tập','kj.add.done':'✓ Cả gia đình đã trong ôn tập','kj.add.one':'+ Thêm vào ôn tập',
@@ -1023,8 +1023,8 @@ en:{
   'chart.hint.kanji':'Learn kanji by radical family: learn one radical and a whole group of characters opens up. Add them to review and SRS will remind you at the right time.',
   'kj.loading':'Loading kanji data…','kj.loadfail':'Could not load the kanji data (kanji.js). Check your connection and open it again.',
   'kj.overall':'Known {m}/{n} kanji',
-  'kj.pos.left':'Radical on the left','kj.pos.top':'Radical on top','kj.pos.multi':'Radical in several positions',
-  'kj.at.left':'usually on the left','kj.at.top':'usually on top','kj.at.multi':'on the left, on top or in the middle',
+  'kj.pos.left':'Radical on the left','kj.pos.top':'Radical on top','kj.pos.multi':'Radical in several positions','kj.pos.wrap':'Radical wrapping around (left + bottom)',
+  'kj.at.left':'usually on the left','kj.at.top':'usually on top','kj.at.multi':'on the left, on top or in the middle','kj.at.wrap':'wraps around the left and bottom',
   'kj.count':'{n} kanji','kj.prog':'Known {m}/{n}','kj.inrev':'{n} in review',
   'kj.back':'← Radical index','kj.radical':'{name} radical',
   'kj.add.fam':'+ Add {n} kanji to review','kj.add.done':'✓ Whole family is in review','kj.add.one':'+ Add to review',
@@ -1501,7 +1501,7 @@ function renderKjIndex(){
   const D=kjData();
   const tot=kjCounts([...new Set(D.radicals.flatMap(f=>f.kanji))]);
   let h=`<div class="kj-overall"><span>${esc(t('kj.overall',{m:tot.known,n:tot.total}))}</span><span class="kj-bar"><i style="width:${kjPct(tot)}%"></i></span></div>`;
-  ['left','top','multi'].forEach(pos=>{
+  ['left','top','multi','wrap'].forEach(pos=>{
     const fams=D.radicals.map((f,i)=>[f,i]).filter(([f])=>f.pos===pos);
     if(!fams.length) return;
     h+=`<div class="chart-h">${esc(t('kj.pos.'+pos))}</div><div class="kj-fams">`;
