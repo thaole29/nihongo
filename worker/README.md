@@ -208,3 +208,23 @@ lời vẫn ra tiếng Việt cho tới khi deploy lại).
 
 ⚠️ Worker đang chạy bản cũ thì `/ask` trả 404 và app báo *"Server chưa có tính năng Hỏi
 nhanh"* — deploy lại là xong.
+
+## Giữ đăng nhập Google lâu dài (refresh token)
+
+Không cấu hình thì app vẫn đăng nhập được, nhưng token Google chỉ sống **1 giờ**:
+mở lại app sau đó là phải bấm Đăng nhập lại. Cấu hình xong thì worker giữ hộ việc
+đổi refresh token, app tự làm mới im lặng, không cần đăng nhập lại cho tới khi bấm
+Đăng xuất.
+
+1. Google Cloud Console → **APIs & Services → Credentials** → mở OAuth client
+   `769453018538-lucpd…` → copy **Client secret**.
+2. `wrangler secret put GOOGLE_CLIENT_SECRET` → dán secret → `wrangler deploy`.
+   (`GOOGLE_CLIENT_ID` đã có sẵn trong `wrangler.toml`.)
+3. **OAuth consent screen → Publishing status** phải là **In production**. Để ở
+   *Testing* thì Google cho refresh token **hết hạn sau 7 ngày**. Dùng cá nhân
+   (< 100 người) thì không cần xin verify. Google chỉ hiện thêm màn hình "app chưa
+   được xác minh" lúc đăng nhập (bấm *Advanced → Go to…*).
+4. Trong app: bấm Đăng xuất rồi Đăng nhập lại **một lần** để lấy refresh token.
+
+Kiểm tra: `curl -X POST <worker>/auth/refresh -H 'Origin: https://thaole29.github.io' -d '{}'`
+→ trả `400 bad_refresh_token` là đã cấu hình xong; trả `501 auth_not_configured` là chưa có secret.

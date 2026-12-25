@@ -1203,6 +1203,75 @@ function withDefaults(env, ids) {
   return { models: list, default: alive[0] || env.DEFAULT_MODEL || DEFAULT_MODEL, fallbacks: alive };
 }
 
+/* ------------------------------------------------------------ google auth --- */
+/* Đăng nhập Google bền (refresh token). Token client trong trình duyệt chỉ cho
+   access token sống 1 giờ, làm mới im lặng thì phải mở popup — trình duyệt chặn
+   popup không do người bấm, nên mỗi lần mở lại app sau 1 giờ là phải đăng nhập
+   lại. Luồng code (GIS initCodeClient, redirect_uri='postmessage') cho refresh
+   token, nhưng đổi code/refresh cần client_secret → phải làm ở server, chính là đây.
+   Refresh token nằm ở localStorage của client; một mình nó vô dụng nếu không có
+   client_secret, mà secret chỉ có trong worker.
+   Cần: var GOOGLE_CLIENT_ID (wrangler.toml) + secret GOOGLE_CLIENT_SECRET.
+   Thiếu một trong hai → 501, client tự lùi về luồng token cũ. */
+async function googleToken(env, params) {
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      ...params
+    })
+  });
+  let d = null;
+  try { d = await r.json(); } catch (_) {}
+  return { status: r.status, d: d || {} };
+}
+
+function emailFromIdToken(idt) {
+  try {
+    const p = String(idt || '').split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const s = decodeURIComponent(escape(atob(p + '==='.slice((p.length + 3) % 4))));
+    return JSON.parse(s).email || '';
+  } catch (_) { return ''; }
+}
+
+async function handleAuth(request, env, origin, kind) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+    return json({ error: 'auth_not_configured' }, 501, origin);
+  }
+  let body = {};
+  try { body = await request.json(); } catch (_) {}
+
+  if (kind === 'exchange') {
+    const code = String(body.code || '');
+    if (!code || code.length > 2048) return json({ error: 'bad_code' }, 400, origin);
+    const { status, d } = await googleToken(env, {
+      code, grant_type: 'authorization_code', redirect_uri: 'postmessage'
+    });
+    if (status !== 200 || !d.access_token) {
+      return json({ error: d.error || 'exchange_failed', detail: d.error_description || '' }, 400, origin);
+    }
+    return json({
+      access_token: d.access_token,
+      expires_in: d.expires_in || 3600,
+      refresh_token: d.refresh_token || null,
+      email: emailFromIdToken(d.id_token)
+    }, 200, origin);
+  }
+
+  const rt = String(body.refresh_token || '');
+  if (!rt || rt.length > 2048) return json({ error: 'bad_refresh_token' }, 400, origin);
+  const { status, d } = await googleToken(env, { refresh_token: rt, grant_type: 'refresh_token' });
+  if (status !== 200 || !d.access_token) {
+    // invalid_grant = token bị thu hồi / hết hạn → client phải đăng nhập lại.
+    // Lỗi khác (Google trục trặc) → client giữ refresh token, thử lại sau.
+    const dead = d.error === 'invalid_grant';
+    return json({ error: d.error || 'refresh_failed' }, dead ? 401 : 502, origin);
+  }
+  return json({ access_token: d.access_token, expires_in: d.expires_in || 3600 }, 200, origin);
+}
+
 /* ------------------------------------------------------------------ entry --- */
 
 export default {
@@ -1230,6 +1299,8 @@ export default {
     if (url.pathname === '/models' && request.method === 'GET') return handleModels(request, env, origin, ctx);
     if (url.pathname === '/chat' && request.method === 'POST') return handleChat(request, env, origin);
     if (url.pathname === '/ask' && request.method === 'POST') return handleAsk(request, env, origin);
+    if (url.pathname === '/auth/exchange' && request.method === 'POST') return handleAuth(request, env, origin, 'exchange');
+    if (url.pathname === '/auth/refresh' && request.method === 'POST') return handleAuth(request, env, origin, 'refresh');
 
     return json({ error: 'Không có route này.' }, 404, origin);
   }

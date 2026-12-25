@@ -23,5 +23,10 @@ DEFAULT_MODEL = "openai/gpt-oss-20b"
 # Để trống thì worker dùng FALLBACK_MODELS hardcode trong nihongo-worker.js.
 FALLBACK_MODELS = "openai/gpt-oss-20b,nvidia/nemotron-3-super-120b-a12b,nvidia/nemotron-3-ultra-550b-a55b"
 
+# Đăng nhập Google bền (refresh token, khỏi đăng nhập lại mỗi lần mở app).
+# Client ID là công khai (đã nằm trong index.html). Client SECRET thì nạp bằng:
+#   wrangler secret put GOOGLE_CLIENT_SECRET
+GOOGLE_CLIENT_ID = "769453018538-lucpdkkmdqpsi7u0uqcude3ab5os8idc.apps.googleusercontent.com"
+
 # API key KHÔNG đặt ở đây (file này lên git). Nạp bằng:
 #   wrangler secret put NVIDIA_API_KEY

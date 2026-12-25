@@ -3456,24 +3456,63 @@ function ensureGsi(cb){ if(window.google&&google.accounts&&google.accounts.oauth
 function gInit(){ if(gTokenClient) return;
   gTokenClient=google.accounts.oauth2.initTokenClient({ client_id:GOOGLE_CLIENT_ID, scope:SYNC_SCOPES, callback:()=>{}, error_callback:()=>{} });
 }
-/* Lấy access token. prompt:'' = Google chỉ hỏi đồng ý ĐÚNG LẦN ĐẦU; các lần sau, nếu
-   phiên Google còn sống và quyền đã cấp thì popup tự đóng ngay, không phải bấm gì.
-   Đừng dùng 'consent' cho lần bấm Đăng nhập thủ công: nó ÉP hiện lại màn hình đồng ý
-   mỗi lần, hoàn toàn thừa. Thêm scope mới hoặc sau signOut (đã revoke) thì Google vẫn
-   tự hỏi lại, nên bỏ 'consent' không làm mất bước xin quyền nào.
-   hint=email giúp làm mới đúng tài khoản đã dùng, không hiện bảng chọn account -> im lặng bền hơn qua nhiều phiên. */
-function requestToken(){
+/* ---- Lấy access token — 3 đường, theo thứ tự ưu tiên ----
+   1) Refresh token (prefs.syncRefresh) đổi qua worker /auth/refresh: im lặng hoàn
+      toàn, KHÔNG popup, chạy được cả lúc mở app. Đây là đường giữ đăng nhập lâu dài
+      (refresh token của Google sống tới khi bị thu hồi; app ở chế độ "Testing" trên
+      Google Cloud thì chỉ 7 ngày — xem worker/README.md).
+   2) Bấm Đăng nhập: luồng code (initCodeClient, popup) → worker /auth/exchange đổi
+      code lấy access + refresh token. Worker chưa cấu hình (501) → lùi về đường 3.
+   3) Token client cũ: access token 1 giờ, không có refresh. prompt:'' = chỉ hỏi đồng
+      ý lần đầu; hint=email để làm mới đúng tài khoản. Làm mới kiểu này cần popup nên
+      lúc mở app trình duyệt hay chặn — đó là lý do phải đăng nhập lại mỗi lần. */
+function setToken(access,expiresIn){
+  gToken=access;
+  gTokenExp=Date.now()+(((expiresIn||3600)-90)*1000); // làm mới sớm 90s trước hạn
+  prefs.syncEnabled=true; prefs.syncToken=gToken; prefs.syncTokenExp=gTokenExp; savePrefs();
+  scheduleTokenRefresh();
+  return gToken;
+}
+async function authPost(path,body){
+  const base=workerBase(); if(!base) throw Object.assign(new Error('no_worker'),{noWorker:true});
+  const r=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let d={}; try{ d=await r.json(); }catch(_){}
+  if(r.status===501) throw Object.assign(new Error('auth_not_configured'),{noWorker:true});
+  if(!r.ok) throw Object.assign(new Error(d.error||('HTTP '+r.status)),{dead:r.status===401});
+  return d;
+}
+async function refreshViaWorker(){
+  const d=await authPost('/auth/refresh',{refresh_token:prefs.syncRefresh});
+  return setToken(d.access_token,d.expires_in);
+}
+function codeSignIn(){
+  return new Promise((resolve,reject)=>{
+    ensureGsi(()=>{
+      try{
+        const cfg={ client_id:GOOGLE_CLIENT_ID, scope:SYNC_SCOPES, ux_mode:'popup',
+          callback:async(resp)=>{
+            if(!resp||!resp.code){ reject(new Error(resp&&resp.error||'no_code')); return; }
+            try{
+              const d=await authPost('/auth/exchange',{code:resp.code});
+              if(d.refresh_token){ prefs.syncRefresh=d.refresh_token; }
+              if(d.email){ prefs.syncEmail=d.email; }
+              savePrefs();
+              resolve(setToken(d.access_token,d.expires_in));
+            }catch(e){ reject(e); }
+          },
+          error_callback:(err)=>reject(err||new Error('auth_error')) };
+        if(prefs.syncEmail) cfg.login_hint=prefs.syncEmail;
+        google.accounts.oauth2.initCodeClient(cfg).requestCode();
+      }catch(e){ reject(e); }
+    });
+  });
+}
+function tokenClientRequest(){
   return new Promise((resolve,reject)=>{
     ensureGsi(()=>{ gInit();
       gTokenClient.callback=(resp)=>{
-        if(resp&&resp.access_token){
-          gToken=resp.access_token;
-          gTokenExp=Date.now()+(((resp.expires_in||3600)-90)*1000); // làm mới sớm 90s trước hạn
-          prefs.syncEnabled=true; prefs.syncToken=gToken; prefs.syncTokenExp=gTokenExp; savePrefs();
-          scheduleTokenRefresh();
-          fetchSyncEmail();
-          resolve(gToken);
-        } else reject(new Error('no_token'));
+        if(resp&&resp.access_token){ setToken(resp.access_token,resp.expires_in); fetchSyncEmail(); resolve(gToken); }
+        else reject(new Error('no_token'));
       };
       gTokenClient.error_callback=(err)=>reject(err||new Error('auth_error'));
       try{
@@ -3484,6 +3523,22 @@ function requestToken(){
       catch(e){ reject(e); }
     });
   });
+}
+async function requestToken(interactive){
+  if(prefs.syncRefresh && workerBase()){
+    try{ return await refreshViaWorker(); }
+    catch(e){
+      // Chỉ bỏ refresh token khi Google nói nó đã chết (thu hồi/hết hạn). Mất mạng,
+      // worker trục trặc thì GIỮ lại — lần sau thử tiếp, không bắt đăng nhập lại.
+      if(e.dead||e.noWorker){ prefs.syncRefresh=null; savePrefs(); }
+      else if(!interactive) throw e;
+    }
+  }
+  if(interactive && workerBase()){
+    try{ return await codeSignIn(); }
+    catch(e){ if(!e.noWorker) throw e; } // worker chưa có /auth → dùng luồng cũ
+  }
+  return tokenClientRequest();
 }
 // Chủ động làm mới token trước khi hết hạn để phiên đang mở không bao giờ đứt.
 let gRefreshTimer=null;
@@ -3529,7 +3584,7 @@ function signOut(){
   try{ if(tok && window.google&&google.accounts&&google.accounts.oauth2) google.accounts.oauth2.revoke(tok,()=>{}); }catch(_){}
   clearTimeout(gRefreshTimer); clearTimeout(gPushTimer);
   gToken=null; gTokenExp=0; gSheetId=null;
-  prefs.syncEnabled=false; prefs.syncToken=null; prefs.syncTokenExp=0;
+  prefs.syncEnabled=false; prefs.syncToken=null; prefs.syncTokenExp=0; prefs.syncRefresh=null;
   prefs.syncEmail=''; prefs.spreadsheetId=null; savePrefs();
   $('acct-menu').classList.add('hide');
   setSyncStatus('sync.idle'); reflectAuthUI(); toast(t('t.signedout'));
@@ -3538,7 +3593,7 @@ function signOut(){
 async function ensureToken(){ if(gToken && Date.now()<gTokenExp) return gToken; return await requestToken(); }
 function connect(interactive){
   setSyncStatus(interactive?'sync.signingin':'sync.reconnecting');
-  requestToken().then(()=>onConnected())
+  requestToken(interactive).then(()=>{ fetchSyncEmail(); onConnected(); })
     .catch(()=>{ prefs.syncToken=null; prefs.syncTokenExp=0; savePrefs();
       setSyncStatus(interactive?'sync.failed':'sync.idle'); reflectAuthUI(); });
 }
