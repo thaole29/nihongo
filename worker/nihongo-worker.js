@@ -56,7 +56,14 @@ const DEFAULT_ORIGINS = [
    chuyện lẫn Hỏi nhanh chết cứng. Đổi sang gpt-oss-20b (cùng dòng nên giữ
    nguyên được reasoning_effort + guided_json đã tinh chỉnh); đo lại trên câu
    sai thì quá khứ thì vẫn bắt đúng và trả JSON sạch. */
-const DEFAULT_MODEL = 'openai/gpt-oss-20b';
+/* 25/12/2026: gpt-oss-20b, nemotron-3-super-120b và nemotron-3-ultra-550b đều đã
+   chết (ultra vẫn nằm trong /v1/models nhưng gọi thì trả "no longer available")
+   → cả hàng dự phòng chết theo, app hết chat. Đo lại trên các model còn sống:
+   nemotron-3.5-super-vl-120b bắt đúng ありがとうござます và quá khứ きのう…たべます,
+   4–6s, giải thích Hỏi nhanh chuẩn; lightning-30b cũng bắt được lỗi nhưng giải
+   thích ngữ pháp hay sai (は/が "đều dịch là nhưng") → chỉ để dự phòng.
+   qwen4-35b, kimi-k3.1, minimax-m3.1, step-5 đều treo quá 52s. */
+const DEFAULT_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
 
 /* Hàng dự phòng — vì sao cần: model NIM có VÒNG ĐỜI, NVIDIA gỡ hẳn sau ngày
    EOL và không báo trước cho app. Chỉ đổi DEFAULT_MODEL là "vá cho lần này";
@@ -74,7 +81,7 @@ const DEFAULT_MODEL = 'openai/gpt-oss-20b';
    glm-5.3(-flash), nemotron-3.5-lightning đều treo quá 75s; kimi-k2.6,
    nemotron-nano-3, mistral-large-2 trả 404 cho tài khoản này.
    Ghi đè bằng biến FALLBACK_MODELS trong wrangler.toml (cách nhau bằng dấu phẩy). */
-const FALLBACK_MODELS = ['openai/gpt-oss-20b', 'nvidia/nemotron-3-super-120b-a12b', 'nvidia/nemotron-3-ultra-550b-a55b'];
+const FALLBACK_MODELS = ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
 
 /* Trí nhớ ngắn hạn về sức khoẻ từng model, sống trong isolate (Cloudflare tái
    tạo isolate thì mất — không sao, chỉ là tối ưu). Vì sao cần: model vừa treo

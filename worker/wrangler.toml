@@ -16,12 +16,13 @@ ALLOWED_ORIGINS = "https://thaole29.github.io,http://localhost:8000,http://127.0
 # Model dùng khi client không chỉ định. Xem danh sách thật ở https://build.nvidia.com/models
 # Đo thực tế: gpt-oss bắt lỗi 6/6, qwen3-next bỏ sót. Chi tiết trong README.
 # 05/09/2026: gpt-oss-120b bị NVIDIA cho EOL (03/09/2026) và gỡ khỏi NIM → đổi sang 20b.
-DEFAULT_MODEL = "openai/gpt-oss-20b"
+# 25/12/2026: gpt-oss-20b + 2 model dự phòng cũ đều bị NVIDIA gỡ → đổi sang Nemotron 3.5.
+DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl-120b-a12b"
 
 # Hàng dự phòng khi model mặc định chết (EOL / bị gỡ / quá tải): worker tự nhảy
 # sang model kế trong danh sách này, người dùng không phải chọn tay.
 # Để trống thì worker dùng FALLBACK_MODELS hardcode trong nihongo-worker.js.
-FALLBACK_MODELS = "openai/gpt-oss-20b,nvidia/nemotron-3-super-120b-a12b,nvidia/nemotron-3-ultra-550b-a55b"
+FALLBACK_MODELS = "nvidia/nemotron-3.5-super-vl-120b-a12b,nvidia/nemotron-3.5-lightning-30b-a3b"
 
 # Đăng nhập Google bền (refresh token, khỏi đăng nhập lại mỗi lần mở app).
 # Client ID là công khai (đã nằm trong index.html). Client SECRET thì nạp bằng:
