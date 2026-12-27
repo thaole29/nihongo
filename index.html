@@ -218,6 +218,16 @@
   .kj-cell[aria-current="true"]{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc)}
   .kj-k{font-size:32px;line-height:1.15}
   .kj-m{font-size:12px;color:var(--muted);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kj-e{position:absolute;top:3px;left:5px;font-size:13px;line-height:1}
+  .kj-pic{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:4px 10px;background:var(--bg);border-radius:10px;padding:10px 12px}
+  .kj-pic figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:54px;max-width:96px;text-align:center}
+  .kj-pic .e{font-size:34px;line-height:1.15}
+  .kj-pic figcaption{font-size:12px;color:var(--muted);line-height:1.25}
+  .kj-pic figcaption b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+  .kj-pic .res{background:color-mix(in srgb,var(--fc) 12%,transparent);border-radius:10px;padding:4px 8px}
+  .kj-pic .res .e{font-size:42px}
+  .kj-pic .res figcaption b{color:var(--fc)}
+  .kj-pic .op{font-size:20px;color:var(--muted);align-self:flex-start;margin-top:10px}
   .kj-dot{position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line)}
   .kj-dot.learning{border-color:var(--fc);background:color-mix(in srgb,var(--fc) 35%,transparent)}
   .kj-dot.known{border-color:var(--ok);background:var(--ok)}
@@ -852,7 +862,7 @@ vi:{
   'kj.add.fam':'+ Đưa {n} chữ vào ôn tập','kj.add.done':'✓ Cả gia đình đã trong ôn tập','kj.add.one':'+ Thêm vào ôn tập',
   'kj.added':'Đã thêm {n} thẻ kanji. Ôn ở tab Học → Ôn tập (Phân loại: Kanji).',
   'kj.st.new':'Chưa ôn','kj.st.learning':'Đang ôn','kj.st.known':'Đã thuộc',
-  'kj.strokes':'{n} nét','kj.parts':'Cấu tạo','kj.story':'Câu chuyện ghi nhớ','kj.vocab':'Từ vựng','kj.ex':'Dùng trong câu','kj.rel':'Họ hàng',
+  'kj.strokes':'{n} nét','kj.parts':'Cấu tạo','kj.story':'Câu chuyện ghi nhớ','kj.pic':'Hình ảnh ghi nhớ','kj.vocab':'Từ vựng','kj.ex':'Dùng trong câu','kj.rel':'Họ hàng',
   'kj.rel.fam':'cũng có bộ {r}','kj.rel.via':'chung {p}',
   'kj.play':'▶ Viết','kj.sprev':'Nét trước','kj.snext':'Nét sau','kj.s.idle':'Bấm ▶ Viết để xem','kj.s.n':'Nét {i}/{n}','kj.s.rad':' · bộ {r}',
   'kj.svg':'Thứ tự nét chữ {k}','kj.prev':'← Chữ trước','kj.next':'Chữ sau →',
@@ -1030,7 +1040,7 @@ en:{
   'kj.add.fam':'+ Add {n} kanji to review','kj.add.done':'✓ Whole family is in review','kj.add.one':'+ Add to review',
   'kj.added':'Added {n} kanji cards. Review them in Study → Review (Script: Kanji).',
   'kj.st.new':'Not in review','kj.st.learning':'Learning','kj.st.known':'Known',
-  'kj.strokes':'{n} strokes','kj.parts':'Parts','kj.story':'Memory story','kj.vocab':'Vocabulary','kj.ex':'In a sentence','kj.rel':'Relatives',
+  'kj.strokes':'{n} strokes','kj.parts':'Parts','kj.story':'Memory story','kj.pic':'Memory picture','kj.vocab':'Vocabulary','kj.ex':'In a sentence','kj.rel':'Relatives',
   'kj.rel.fam':'also has {r}','kj.rel.via':'shares {p}',
   'kj.play':'▶ Write','kj.sprev':'Previous stroke','kj.snext':'Next stroke','kj.s.idle':'Press ▶ Write to watch','kj.s.n':'Stroke {i}/{n}','kj.s.rad':' · radical {r}',
   'kj.svg':'Stroke order of {k}','kj.prev':'← Previous','kj.next':'Next →',
@@ -1462,6 +1472,15 @@ function kjExHtml(ja, ch){
 }
 const kjExKana  = ja => ja.replace(KJ_RUBY,'$2');
 const kjExPlain = ja => ja.replace(KJ_RUBY,'$1');
+/* Hình ảnh ghi nhớ: k.pic = [emoji cho từng thành phần…, emoji cho nghĩa cả chữ].
+   Vẽ thành phép cộng "🧍 + 🌳 → 😴", dưới mỗi hình là thành phần / chữ và nghĩa. */
+const kjPicText = k => k.pic ? k.pic.slice(0,-1).join(' + ')+' → '+k.pic[k.pic.length-1] : '';
+function kjPicHtml(ch,k){
+  if(!k.pic) return '';
+  const fig=(e,c,m,res)=>`<figure${res?' class="res"':''}><span class="e" aria-hidden="true">${esc(e)}</span><figcaption><b lang="ja">${esc(c)}</b>${esc(m)}</figcaption></figure>`;
+  const parts=k.parts.map((p,i)=>fig(k.pic[i]||'', p[0], lang==='en'?p[2]:p[1])).join('<span class="op" aria-hidden="true">+</span>');
+  return `<div class="kj-lbl">${esc(t('kj.pic'))}</div><div class="kj-pic">${parts}<span class="op" aria-hidden="true">→</span>${fig(k.pic[k.pic.length-1], ch, kjL(k.mean), true)}</div>`;
+}
 function kjFamColor(f){ return `var(--kj-${f.color})`; }
 
 /* ---- Thẻ ôn tập: định dạng giống thẻ có sẵn (nghĩa "Việt / Anh") ---- */
@@ -1469,7 +1488,7 @@ function kjMakeCard(ch, f){
   const k=kjData().kanji[ch];
   const rd=[k.on.join('、'), k.kun.map(x=>{ const [a,b]=kjKun(x); return b ? `${a}(${b})` : a; }).join('、')].filter(Boolean).join(' ・ ');
   const vocab=k.vocab.map(v=>`${v[0]} (${v[1]}) ${v[2]}`).join(' · ');
-  const note=[k.parts.map(p=>`${p[0]} ${p[1]}`).join(' + ')+' — '+k.story.vi, 'Từ: '+vocab, k.note ? '💡 '+k.note.vi : ''].filter(Boolean).join(' ');
+  const note=[kjPicText(k), k.parts.map(p=>`${p[0]} ${p[1]}`).join(' + ')+' — '+k.story.vi, 'Từ: '+vocab, k.note ? '💡 '+k.note.vi : ''].filter(Boolean).join(' ');
   // Ví dụ theo đúng kiểu thẻ có sẵn: "câu (phiên âm) — nghĩa"
   const example = k.ex
     ? `${kjExPlain(k.ex.ja)} (${kjExKana(k.ex.ja)}) — ${k.ex.vi} / ${k.ex.en}`
@@ -1535,7 +1554,7 @@ function renderKjFamily(opts){
   f.kanji.forEach((ch,i)=>{
     const k=D.kanji[ch], st=kjState(ch);
     h+=`<button class="kj-cell" data-kj-pick="${i}" aria-current="${i===kjSel}" aria-label="${esc(ch+', '+kjL(k.mean)+', '+t('kj.st.'+st))}">
-      <span class="kj-dot ${st}"></span><span class="kj-k" lang="ja">${esc(ch)}</span><span class="kj-m">${esc(kjL(k.mean))}</span></button>`;
+      <span class="kj-dot ${st}"></span>${k.pic?`<span class="kj-e" aria-hidden="true">${esc(k.pic[k.pic.length-1])}</span>`:''}<span class="kj-k" lang="ja">${esc(ch)}</span><span class="kj-m">${esc(kjL(k.mean))}</span></button>`;
   });
   h+=`</div><div class="kj-famprog">${esc(kjProgText(c))}</div>
     <div class="kj-legend">${['new','learning','known'].map(s=>`<span><span class="kj-dot ${s}"></span>${esc(t('kj.st.'+s))}</span>`).join('')}</div>
@@ -1598,6 +1617,7 @@ function kjPick(i, opts){
         <div>${esc(kjL(k.story))}</div>
       </div>
     </div>
+    ${kjPicHtml(ch,k)}
     <div class="kj-lbl">${esc(t('kj.vocab'))}</div>
     <ul class="kj-vocab">${k.vocab.map(v=>`<li><span class="w" lang="ja">${esc(v[0])}</span><span class="r" lang="ja">${esc(v[1])}</span>${say(v[1])}<span class="vi">${esc(lang==='en'?v[3]:v[2])}</span></li>`).join('')}</ul>
     ${k.ex ? `<div class="kj-lbl">${esc(t('kj.ex'))}</div>
